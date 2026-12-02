@@ -1,0 +1,37 @@
+'use strict';
+
+const ownerNumber = String(process.env.OWNER_NUMBER || '').replace(/\D/g, '');
+
+global.ytname = process.env.YT_NAME || 'Explore XMD Mini';
+global.socialm = process.env.GITHUB_USERNAME || 'GitHub: darknessfreenetsquad';
+global.location = process.env.LOCATION || '';
+global.SESSION_ID = process.env.SESSION_ID || '';
+global.botname = process.env.BOT_NAME || 'Explore XMD Mini';
+global.ownernumber = ownerNumber ? [ownerNumber] : [];
+global.ownername = process.env.OWNER_NAME || 'Sibongakonke Thalente';
+global.owner = ownerNumber ? [`${ownerNumber}@s.whatsapp.net`] : [];
+global.websitex = process.env.WEBSITE_URL || 'https://github.com/darknessfreenetsquad/explore-xmd-mini';
+global.wagc = process.env.WHATSAPP_CHANNEL || '';
+global.themeemoji = process.env.THEME_EMOJI || '⛩';
+global.wm = process.env.WATERMARK || 'Explore XMD Mini';
+global.botscript = process.env.SCRIPT_LINK || 'https://github.com/darknessfreenetsquad/explore-xmd-mini';
+global.packname = process.env.PACK_NAME || 'Explore XMD Mini';
+global.author = process.env.AUTHOR_NAME || 'Made by Sibongakonke Thalente';
+global.creator = ownerNumber ? `${ownerNumber}@s.whatsapp.net` : '';
+global.xprefix = process.env.XPREFIX || '.';
+global.premium = ownerNumber ? [ownerNumber] : [];
+global.typemenu = process.env.MENU_TYPE || 'v2';
+global.typereply = process.env.REPLY_TYPE || 'v4';
+global.autoblocknumber = process.env.AUTOBLOCK_COUNTRYCODE || '';
+global.antiforeignnumber = process.env.ANTIFOREIGN_COUNTRYCODE || '';
+global.antidelete = process.env.ANTI_DELETE || 'true';
+global.listv = ['•', '●', '■', '✿', '▲', '➩', '➢', '✦', '✧', '△', '❀', '○', '□'];
+global.tempatDB = process.env.DB_FILE || 'database/database.json';
+global.APIs = {};
+global.APIKeys = {};
+global.my = { gh: global.botscript, ch: global.wagc };
+global.limit = { free: Number(process.env.FREE_LIMIT || 100), premium: Number(process.env.PREMIUM_LIMIT || 999), vip: process.env.VIP_LIMIT || 'VIP' };
+global.uang = { free: Number(process.env.FREE_UANG || 10000), premium: Number(process.env.PREMIUM_UANG || 1000000), vip: Number(process.env.VIP_UANG || 10000000) };
+global.mess = { error: process.env.ERROR_MESSAGE || 'Error!', nsfw: process.env.NSFW_MESSAGE || 'This command is disabled in this group.', done: process.env.DONE_MESSAGE || 'Done' };
+global.bot = { limit: 0, uang: 0 };
+global.game = { suit: {}, menfes: {}, tictactoe: {}, kuismath: {}, tebakbom: {} };

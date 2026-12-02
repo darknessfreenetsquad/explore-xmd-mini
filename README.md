@@ -1,0 +1,42 @@
+# Explore XMD Mini
+
+Explore XMD Mini is a WhatsApp multi-device bot based on Baileys. The imported XLICON-V4 command set is included, with secrets removed and runtime identity, themes, sessions, and API keys moved to environment variables.
+
+## Pairing
+
+The repository includes the requested phone-number pairing dashboard in `Pair.js`:
+
+```bash
+npm install
+npm run pair
+```
+
+Open the printed URL, enter the WhatsApp number with country code and digits only, then use the code in WhatsApp under **Linked devices -> Link a device -> Link with phone number instead**. `PAIR_API_KEY` can protect the pairing endpoint. The main bot also supports terminal pairing when no session exists.
+
+Never commit the `session/` directory or a WhatsApp credential file.
+
+## Run the bot
+
+1. Install Node.js 20 or newer and FFmpeg.
+2. Copy `.env.example` to `.env` and set `OWNER_NUMBER` and any branding values.
+3. Install packages with `npm install`.
+4. Run `npm start`.
+5. For a first connection, use the displayed pairing flow or `npm run pair`.
+
+## APIs and dependencies
+
+Baileys is already declared as `@whiskeysockets/baileys`; no separate WhatsApp API key is required for the linked-device method. The bot does require Node.js, FFmpeg, and the npm dependencies in `package.json`. MongoDB is optional and is only needed if the database mode is changed to a MongoDB URI.
+
+The following commands need optional credentials or may depend on third-party endpoints: weather needs `OPENWEATHER_API_KEY`, movie search needs `OMDB_API_KEY`, Tenor emoji features need `TENOR_API_KEY`, and the legacy downloader/AI commands use `XLICON_API_BASE` plus `XLICON_API_KEY`. These keys are intentionally blank by default. Some downloader and scraper features call public third-party sites and may stop working if those sites change; they are not guaranteed APIs.
+
+## Branding
+
+Set `BOT_NAME`, `OWNER_NAME`, `OWNER_NUMBER`, `WATERMARK`, `AUTHOR_NAME`, `THEME_EMOJI`, and link variables in `.env`. The current safe defaults use **Explore XMD Mini** and **Sibongakonke Thalente**. No private phone number, session, or API key is stored in the repository.
+
+## Security note
+
+The original archive contained embedded credentials and an updater that could write files from a remote repository. Those values were removed or converted to environment variables before import. Any credentials that were previously published elsewhere should be revoked and replaced.
+
+## License and credits
+
+The imported command set retains its upstream `LICENSE` and in-file attribution. Review the upstream license and third-party service terms before deployment.
