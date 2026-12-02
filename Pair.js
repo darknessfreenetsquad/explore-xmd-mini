@@ -22,7 +22,7 @@ app.disable('x-powered-by');
 app.use(express.json({ limit: '2kb' }));
 app.use((req, res, next) => {
   res.setHeader('X-Content-Type-Options', 'nosniff');
-  res.setHeader('X-Frame-Options', 'DENY');
+  res.setHeader('Cache-Control', 'no-store');
   res.setHeader('Referrer-Policy', 'no-referrer');
   next();
 });
@@ -31,11 +31,22 @@ const state = { connected: false, connecting: false, pairing: false, phone: '', 
 let sock = null;
 let baileys = null;
 let reconnectTimer = null;
+let startPromise = null;
 let pairingInProgress = false;
 const attempts = new Map();
 
 function updateState(values) { Object.assign(state, values); }
 function cleanPhone(value) { return String(value || '').replace(/[\s()+-]/g, ''); }
+
+function withTimeout(promise, timeoutMs, message) {
+  let timer;
+  return Promise.race([
+    promise,
+    new Promise((_, reject) => {
+      timer = setTimeout(() => reject(new Error(message)), timeoutMs);
+    })
+  ]).finally(() => clearTimeout(timer));
+}
 
 function checkPairAuth(req, res, next) {
   if (PAIR_API_KEY && req.get('x-pair-key') !== PAIR_API_KEY) {
@@ -55,6 +66,14 @@ function rateLimit(req, res, next) {
 }
 
 async function startWhatsApp() {
+  if (state.connected && sock) return;
+  if (startPromise) return startPromise;
+  startPromise = startWhatsAppInternal();
+  try { return await startPromise; }
+  finally { startPromise = null; }
+}
+
+async function startWhatsAppInternal() {
   if (state.connecting || state.connected) return;
   updateState({ connecting: true, lastError: '' });
   try {
@@ -64,10 +83,10 @@ async function startWhatsApp() {
 
     const { state: authState, saveCreds } = await baileys.useMultiFileAuthState(SESSION_DIR);
     let version;
-    try { version = (await baileys.fetchLatestBaileysVersion()).version; }
+    try { version = (await withTimeout(baileys.fetchLatestBaileysVersion(), 10000, 'WhatsApp version lookup timed out.')).version; }
     catch (err) { logger.warn({ err }, 'Could not fetch latest WhatsApp version.'); }
 
-    sock = makeWASocket({
+    const currentSock = makeWASocket({
       ...(version ? { version } : {}),
       auth: authState,
       logger,
@@ -76,9 +95,11 @@ async function startWhatsApp() {
       markOnlineOnConnect: false,
       syncFullHistory: false
     });
+    sock = currentSock;
 
-    sock.ev.on('creds.update', saveCreds);
-    sock.ev.on('connection.update', ({ connection, lastDisconnect }) => {
+    currentSock.ev.on('creds.update', saveCreds);
+    currentSock.ev.on('connection.update', ({ connection, lastDisconnect }) => {
+      if (sock !== currentSock) return;
       if (connection === 'connecting') updateState({ connecting: true, connected: false });
       if (connection === 'open') {
         updateState({ connected: true, connecting: false, pairing: false, code: '', lastError: '' });
@@ -86,11 +107,12 @@ async function startWhatsApp() {
         console.log('[EXPLORE MD] WhatsApp connected.');
       }
       if (connection === 'close') {
+        if (sock === currentSock) sock = null;
         updateState({ connected: false, connecting: false, pairing: false });
         pairingInProgress = false;
         const loggedOut = lastDisconnect?.error?.output?.statusCode === baileys.DisconnectReason?.loggedOut;
         if (loggedOut) {
-          updateState({ lastError: 'WhatsApp logged out. Remove the session folder and pair again.' });
+          updateState({ lastError: 'WhatsApp session ended. Request a fresh pairing code to link again.' });
           console.error('[EXPLORE MD] Session logged out.');
           return;
         }
@@ -109,6 +131,7 @@ async function startWhatsApp() {
   }
 }
 
+app.get('/manus-routes.json', (req, res) => res.type('application/json').sendFile(path.join(__dirname, 'public', 'manus-routes.json')));
 app.get('/health', (req, res) => res.json({ ok: true, service: 'EXPLORE MD', connected: state.connected }));
 app.get('/api/status', (req, res) => res.json({
   connected: state.connected, connecting: state.connecting, pairing: state.pairing,
@@ -127,10 +150,10 @@ app.post('/api/pair', checkPairAuth, rateLimit, async (req, res) => {
   pairingInProgress = true;
   updateState({ pairing: true, phone, code: '', lastError: '' });
   try {
-    if (!sock) await startWhatsApp();
+    if (!sock) await withTimeout(startWhatsApp(), 20000, 'WhatsApp startup timed out. Please try again.');
     await new Promise(resolve => setTimeout(resolve, 1500));
     if (!sock || typeof sock.requestPairingCode !== 'function') throw new Error('Pairing-code support is unavailable in this Baileys build.');
-    const rawCode = await sock.requestPairingCode(phone);
+    const rawCode = await withTimeout(sock.requestPairingCode(phone), 25000, 'Pairing code request timed out. Please try again.');
     const code = String(rawCode || '');
     updateState({ code: code.match(/.{1,4}/g)?.join('-') || code, pairing: false });
     pairingInProgress = false;
@@ -140,7 +163,7 @@ app.post('/api/pair', checkPairAuth, rateLimit, async (req, res) => {
     });
   } catch (err) {
     pairingInProgress = false;
-    updateState({ pairing: false, lastError: err.message || 'Pairing failed.' });
+    updateState({ pairing: false, connecting: false, lastError: err.message || 'Pairing failed.' });
     console.error('[EXPLORE MD] Pairing error:', err);
     return res.status(500).json({ success: false, message: state.lastError });
   }
@@ -162,8 +185,9 @@ h1{font-size:clamp(28px,6vw,54px);letter-spacing:clamp(2px,1vw,8px);margin:0;fon
 h2{font-size:12px;letter-spacing:2px;color:var(--cyan);margin:0 0 20px}.hint{font-size:12px;line-height:1.7;color:var(--muted);margin:-8px 0 18px}
 label{display:block;font-size:11px;color:#9eb8c1;letter-spacing:1px;margin-bottom:9px}input{width:100%;padding:15px 14px;border-radius:10px;border:1px solid rgba(0,245,195,.25);background:#06121b;color:#fff;font-size:16px;outline:none}input:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #00f5c314}
 button{width:100%;border:0;border-radius:10px;padding:15px;margin-top:13px;background:linear-gradient(100deg,#00cfa7,#1baeea);color:#00130f;font-weight:900;letter-spacing:1px;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);filter:brightness(1.1)}button:disabled{opacity:.55;cursor:wait;transform:none}
-#result{display:none;margin-top:16px;padding:14px;border:1px dashed #00f5c366;border-radius:12px;text-align:center;background:#00f5c30b}#code{font-size:26px;letter-spacing:5px;color:var(--cyan);font-weight:900;margin:9px 0}#message{font-size:12px;line-height:1.6;color:var(--muted)}
+#result{display:none;margin-top:16px;padding:14px;border:1px dashed #00f5c366;border-radius:12px;text-align:center;background:#00f5c30b}#code{font-size:26px;letter-spacing:5px;color:var(--cyan);font-weight:900;margin:9px 0}#message{font-size:12px;line-height:1.6;color:var(--muted)}#copyCodeBtn{width:auto;min-width:140px;margin-top:10px;padding:11px 18px}
 .statusrow{display:flex;justify-content:space-between;padding:13px 0;border-bottom:1px solid #ffffff0d;font-size:12px}.statusrow:last-child{border:0}.value{color:var(--cyan);text-align:right}.steps{padding-left:18px;color:var(--muted);font-size:12px;line-height:2}.steps li::marker{color:var(--cyan)}.foot{text-align:center;color:#56717c;font-size:10px;letter-spacing:2px;margin-top:26px}
+.manus-cta{display:inline-block;margin-top:14px;padding:10px 16px;border:1px solid var(--line);border-radius:999px;color:var(--cyan);text-decoration:none;font-size:10px;letter-spacing:1px;transition:.2s}.manus-cta:hover{background:#00f5c315;box-shadow:0 0 14px #00f5c333}
 @keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px var(--cyan)}}@keyframes float{50%{transform:translateY(-8px) rotate(55deg)}}@keyframes beam{to{left:130%}}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.wrap{padding-top:20px}.top{margin-bottom:34px}.panel{padding:20px}}
 </style></head><body><canvas id="matrix"></canvas><div class="scan"></div>
@@ -172,25 +196,124 @@ button{width:100%;border:0;border-radius:10px;padding:15px;margin-top:13px;backg
 <section class="grid"><div class="panel"><h2>// INITIALIZE CONNECTION</h2>
 <p class="hint">Enter your WhatsApp number with country code. Digits only, for example 27821234567.</p>
 <form id="pairForm"><label for="phone">WHATSAPP NUMBER</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="27XXXXXXXXX" minlength="8" maxlength="15" required><button id="pairBtn" type="submit">GENERATE PAIRING CODE</button></form>
-<div id="result"><div class="hint">YOUR LINKING CODE</div><div id="code"></div><div id="message"></div></div><p id="error" class="hint" role="status" style="margin:14px 0 0"></p></div>
+<div id="result" role="status" aria-live="polite"><div class="hint">YOUR LINKING CODE</div><div id="code"></div><button id="copyCodeBtn" type="button">COPY CODE</button><div id="message"></div></div><p id="error" class="hint" role="status" style="margin:14px 0 0"></p></div>
 <aside class="panel"><h2>// CONNECTION STATUS</h2>
 <div class="statusrow"><span>WHATSAPP</span><span class="value" id="connection">CHECKING...</span></div><div class="statusrow"><span>PAIRING SERVICE</span><span class="value">READY</span></div><div class="statusrow"><span>ENGINE</span><span class="value">BAILEYS</span></div>
 <h2 style="margin-top:25px">// HOW TO LINK</h2><ol class="steps"><li>Enter your full number above.</li><li>Tap Generate Pairing Code.</li><li>Open WhatsApp on your phone.</li><li>Linked Devices → Link a Device.</li><li>Choose Link with phone number instead.</li><li>Enter the code shown here.</li></ol></aside></section>
-<footer class="foot">© 𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎 · 𝙎𝙀𝘾𝙐𝙍𝙀 𝙎𝙀𝙎𝙎𝙄𝙊𝙉 𝙄𝙉𝙄𝙏𝙄𝘼𝙇𝙄𝙕𝘼𝙏𝙄𝙊𝙉</footer></main>
+<footer class="foot">© 𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎 · 𝙎𝙀𝘾𝙐𝙍𝙀 𝙎𝙀𝙎𝙎𝙄𝙊𝙉 𝙄𝙉𝙄𝙏𝙄𝘼𝙇𝙄𝙕𝘼𝙏𝙄𝙊𝙉<br><a class="manus-cta" href="https://manus.im/invitation/SNIPE6ZD5KLP?utm_source=invitation&amp;utm_medium=social&amp;utm_campaign=system_share" target="_blank" rel="noopener noreferrer">Made with Manus</a></footer></main>
 <script>
-const form=document.getElementById('pairForm'),btn=document.getElementById('pairBtn'),result=document.getElementById('result'),errorBox=document.getElementById('error');
-form.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;btn.textContent='REQUESTING CODE...';errorBox.textContent='';result.style.display='none';
-try{const response=await fetch('/api/pair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:document.getElementById('phone').value})});const data=await response.json();if(!response.ok||!data.success)throw new Error(data.message||'Pairing request failed');document.getElementById('code').textContent=data.code;document.getElementById('message').textContent=data.message;result.style.display='block';}
-catch(err){errorBox.textContent=err.message;}finally{btn.disabled=false;btn.textContent='GENERATE PAIRING CODE';}});
-async function refreshStatus(){try{const r=await fetch('/api/status');const s=await r.json();const el=document.getElementById('connection');el.textContent=s.connected?'CONNECTED':s.connecting?'CONNECTING':'WAITING';el.style.color=s.connected?'#00f5c3':'#f0bd63';if(s.lastError&&!errorBox.textContent)errorBox.textContent=s.lastError;}catch(e){document.getElementById('connection').textContent='OFFLINE';}}
-refreshStatus();setInterval(refreshStatus,5000);
-const canvas=document.getElementById('matrix'),ctx=canvas.getContext('2d');let w,h,drops;const chars='01アイウエオカキクケコ<>[]{}#$%';
-function resize(){w=canvas.width=innerWidth;h=canvas.height=innerHeight;drops=Array(Math.floor(w/18)).fill(1)}window.addEventListener('resize',resize);resize();
-function draw(){ctx.fillStyle='rgba(3,8,14,.075)';ctx.fillRect(0,0,w,h);ctx.fillStyle='#00dcb0';ctx.font='12px monospace';for(let i=0;i<drops.length;i++){ctx.fillText(chars[Math.floor(Math.random()*chars.length)],i*18,drops[i]*18);if(drops[i]*18>h&&Math.random()>.975)drops[i]=0;drops[i]++;}}setInterval(draw,75);
+const form = document.getElementById('pairForm');
+const btn = document.getElementById('pairBtn');
+const result = document.getElementById('result');
+const errorBox = document.getElementById('error');
+const codeEl = document.getElementById('code');
+const copyBtn = document.getElementById('copyCodeBtn');
+let statusInFlight = false;
+
+async function fetchJsonWithTimeout(url, options = {}, timeoutMs = 6000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const response = await fetch(url, { ...options, signal: controller.signal });
+    const data = await response.json();
+    return { response, data };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  btn.disabled = true;
+  btn.textContent = 'REQUESTING CODE...';
+  errorBox.textContent = '';
+  result.style.display = 'none';
+  try {
+    const { response, data } = await fetchJsonWithTimeout('/api/pair', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ phone: document.getElementById('phone').value })
+    }, 50000);
+    if (!response.ok || !data.success) throw new Error(data.message || 'Pairing request failed.');
+    codeEl.textContent = data.code;
+    copyBtn.textContent = 'COPY CODE';
+    document.getElementById('message').textContent = data.message;
+    result.style.display = 'block';
+  } catch (err) {
+    errorBox.textContent = err.name === 'AbortError'
+      ? 'Pairing request timed out. Check connection status and try again.'
+      : (err.message || 'Pairing request failed. Please try again.');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'GENERATE PAIRING CODE';
+  }
+});
+
+copyBtn.addEventListener('click', async () => {
+  const code = codeEl.textContent.trim();
+  if (!code) return;
+  try {
+    await navigator.clipboard.writeText(code);
+    copyBtn.textContent = 'COPIED';
+  } catch (_) {
+    const field = document.createElement('textarea');
+    field.value = code;
+    field.style.position = 'fixed';
+    field.style.opacity = '0';
+    document.body.appendChild(field);
+    field.select();
+    const copied = document.execCommand('copy');
+    field.remove();
+    copyBtn.textContent = copied ? 'COPIED' : 'COPY FAILED';
+  }
+  setTimeout(() => { copyBtn.textContent = 'COPY CODE'; }, 2000);
+});
+
+async function refreshStatus() {
+  if (statusInFlight) return;
+  statusInFlight = true;
+  const connection = document.getElementById('connection');
+  try {
+    const { data } = await fetchJsonWithTimeout('/api/status', {}, 6000);
+    connection.textContent = data.connected ? 'CONNECTED' : data.connecting ? 'CONNECTING' : 'WAITING';
+    connection.style.color = data.connected ? '#00f5c3' : '#f0bd63';
+    if (data.lastError && !errorBox.textContent) errorBox.textContent = data.lastError;
+  } catch (_) {
+    connection.textContent = 'OFFLINE';
+  } finally {
+    statusInFlight = false;
+  }
+}
+
+refreshStatus();
+setInterval(refreshStatus, 5000);
+
+const canvas = document.getElementById('matrix');
+const ctx = canvas.getContext('2d');
+let w, h, drops;
+const chars = '01アイウエオカキクケコ<>[]{}#$%';
+function resize() {
+  w = canvas.width = innerWidth;
+  h = canvas.height = innerHeight;
+  drops = Array(Math.floor(w / 18)).fill(1);
+}
+window.addEventListener('resize', resize);
+resize();
+function draw() {
+  ctx.fillStyle = 'rgba(3,8,14,.075)';
+  ctx.fillRect(0, 0, w, h);
+  ctx.fillStyle = '#00dcb0';
+  ctx.font = '12px monospace';
+  for (let i = 0; i < drops.length; i++) {
+    ctx.fillText(chars[Math.floor(Math.random() * chars.length)], i * 18, drops[i] * 18);
+    if (drops[i] * 18 > h && Math.random() > .975) drops[i] = 0;
+    drops[i]++;
+  }
+}
+setInterval(draw, 75);
 </script></body></html>`;
 
 app.get('/', (req, res) => res.type('html').send(dashboard));
-app.get('/health', (req, res) => res.json({ ok: true, service: 'EXPLORE MD', connected: state.connected }));
 app.use((req, res) => res.status(404).json({ success: false, message: 'Route not found.' }));
 
 app.listen(PORT, '0.0.0.0', () => {
