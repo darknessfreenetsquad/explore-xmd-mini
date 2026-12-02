@@ -12,7 +12,8 @@ const { exec } = require('child_process');
 const { Boom } = require('@hapi/boom');
 const NodeCache = require('node-cache');
 const PhoneNumber = require('awesome-phonenumber');
-const { default: makeWASocket, useMultiFileAuthState, Browsers, DisconnectReason, makeInMemoryStore, makeCacheableSignalKeyStore, proto, getAggregateVotesInPollMessage, jidNormalizedUser } = require('@whiskeysockets/baileys');
+const { default: makeWASocket, useMultiFileAuthState, Browsers, DisconnectReason, makeCacheableSignalKeyStore, proto, getAggregateVotesInPollMessage, jidNormalizedUser } = require('@whiskeysockets/baileys');
+const { makeInMemoryStore } = require('./lib/in-memory-store');
 
 const pairingCode = process.argv.includes('--pairing-code') || !global.SESSION_ID;
 const useMobile = process.argv.includes("--mobile");
@@ -20,6 +21,10 @@ const rl = readline.createInterface({ input: process.stdin, output: process.stdo
 const store = makeInMemoryStore({ logger: pino().child({ level: 'silent', stream: 'store' }) });
 const question = (text) => new Promise((resolve) => rl.question(text, resolve));
 let owner = JSON.parse(fs.readFileSync('./src/owner.json'));
+if (!Array.isArray(owner)) owner = [];
+if (!global.ownernumber.length) {
+  console.warn('[EXPLORE MD] OWNER_NUMBER is not configured; owner-only commands will remain unavailable until it is set.');
+}
 
 global.api = (name, path = '/', query = {}, apikeyqueryname) => (name in global.APIs ? global.APIs[name] : name) + path + (query || apikeyqueryname ? '?' + new URLSearchParams(Object.entries({ ...query, ...(apikeyqueryname ? { [apikeyqueryname]: global.APIKeys[name in global.APIs ? global.APIs[name] : name] } : {}) })) : '');
 
@@ -98,9 +103,7 @@ console.log(
 
 console.log(chalk.white.bold(`${chalk.gray.bold("📃  Information :")}         
 ✉️  Script : ${global.botname} ${global.botversion}
-✉️  Owner : Sibongakonke Thalente
-✉️  Gmail : salmansheikh2500@gmail.com
-✉️  Instagram : ahmmikun
+✉️  Owner : ${global.ownername}
 
 ${chalk.green.bold(`${global.botname} · ${global.botversion}`)}\n${global.footer}\n`));
 
@@ -109,7 +112,7 @@ async function startXliconBot() {
     let version = [2, 3000, 1015901307];
     let isLatest = false;
     
-    const { state, saveCreds } = await useMultiFileAuthState(`./session`);
+    const { state, saveCreds } = await useMultiFileAuthState(sessionDir);
     const msgRetryCounterCache = new NodeCache();
     
     const XliconBotInc = makeWASocket({

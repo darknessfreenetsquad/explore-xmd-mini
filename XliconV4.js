@@ -136,6 +136,7 @@ const { pinterest, wallpaper, wikimedia, quotesAnime, happymod, umma, ringtone, 
 const { formatp, formatDate, getTime, isUrl, sleep, clockString, runtime, fetchJson, getBuffer, jsonformat, format, webApi, parseMention, generateProfilePicture, getRandom, getGroupAdmins, readFileTxt, readFileJson, getHashedPassword, generateAuthToken, generateToken, batasiTeks, randomText, isEmoji, getAllHTML, fetchBuffer, GIFBufferToVideoBuffer } = require('./lib/function');
 const { detectText, megaupInfo } = require('./lib/omegatech');
 const { chat: eliteChat, youtubeSearch: eliteYoutubeSearch, currencyList: eliteCurrencyList, convertCurrency: eliteConvertCurrency, lyrics: eliteLyrics, githubUser: eliteGithubUser } = require('./lib/eliteprotech');
+const { requestAudio: requestKnightAudio } = require('./lib/knightbot');
 //---------------------------------------------------------------------------------------------------------------------------//
 
 // Read Database
@@ -4555,29 +4556,39 @@ case 'song2': {
 
     await XliconStickWait(); // Notify the user of processing
 
-    // Perform a search using yts
-    const yts = require("yt-search");
-    let search = await yts(text);
-
-    if (!search || search.videos.length === 0) {
-      return replygcxlicon('❌ *No video found.* Please try with a different keyword.');
+    const directUrl = /^https?:\/\/(?:www\.)?(?:youtube\.com\/watch\?v=|youtu\.be\/)[\w-]{6,}/i.test(text.trim())
+      ? text.trim()
+      : null;
+    let video;
+    if (directUrl) {
+      video = { url: directUrl, title: directUrl, timestamp: 'Unknown' };
+    } else {
+      const yts = require("yt-search");
+      const search = await yts(text);
+      if (!search || search.videos.length === 0) {
+        return replygcxlicon('❌ *No video found.* Please try with a different keyword.');
+      }
+      video = search.videos[0];
     }
 
-    // Get the first video from the search results
-    let video = search.videos[0];
-
-    // Use the new API to fetch the audio details
-    const apiUrl = `https://bk9.fun/download/ytmp3?url=${encodeURIComponent(video.url)}`;
-    const response = await axios.get(apiUrl);
-
-    if (!response.data || !response.data.status || !response.data.BK9 || !response.data.BK9.downloadUrl) {
-      return replygcxlicon('🚫 *Error fetching audio from the URL.* Please try again later.');
-    }
-
-    // Extract details from the API response
-    const audioData = response.data.BK9.downloadUrl.find(item => item.quality === '128'); // Prefer 128 kbps quality
-    if (!audioData) {
-      return replygcxlicon('⚠️ *Could not find a suitable audio quality.*');
+    let audioData;
+    try {
+      const result = await requestKnightAudio({ url: video.url });
+      audioData = {
+        link: result.download,
+        title: result.title || video.title,
+        thumbnail: result.thumbnail || video.thumbnail,
+        durationLabel: result.duration || video.timestamp || 'Unknown'
+      };
+    } catch (knightError) {
+      console.warn('[EXPLORE MD] KnightBot audio unavailable; using BK9 fallback:', knightError.message);
+      const apiUrl = `https://bk9.fun/download/ytmp3?url=${encodeURIComponent(video.url)}`;
+      const response = await axios.get(apiUrl, { timeout: 20000 });
+      const fallback = response.data?.BK9?.downloadUrl?.find(item => item.quality === '128');
+      if (!response.data?.status || !fallback) {
+        return replygcxlicon('🚫 *Error fetching audio from the available providers.* Please try again later.');
+      }
+      audioData = fallback;
     }
 
     const { link, title, thumbnail, durationLabel } = audioData;
@@ -4597,7 +4608,8 @@ case 'song2': {
     await XliconBotInc.sendMessage(m.chat, {
       audio: { url: link },
       mimetype: 'audio/mpeg', // Correct MIME type for MP3
-      fileName: `${title}.mp3`
+      fileName: `${String(title).replace(/[\\/:*?"<>|]/g, '_')}.mp3`,
+      ...(thumbnail ? { contextInfo: { externalAdReply: { title, thumbnailUrl: thumbnail, sourceUrl: video.url, mediaType: 1 } } } : {})
     }, { quoted: m });
 
   } catch (error) {
@@ -8721,21 +8733,16 @@ break;
                 case 'setmenu': {
                     if (!XliconTheCreator) return XliconStickOwner()
                 
-                    // Check if the input starts with 'v' and set the menu accordingly
-                    if (text.startsWith('v')) {
-                        typemenu = text;  // Set the selected menu type
-                        return replygcxlicon(`Successfully set menu to: ${text} ✅`);  // Notify the user
+                    // Only v1-v7 have active rendering branches below.
+                    if (/^v[1-7]$/.test(text)) {
+                        typemenu = text;
+                        return replygcxlicon(`Successfully set menu to: ${text} ✅`);
                     } else {
                         // If the input is not valid, show the available menu options
                         return replygcxlicon(`
                             Please select a menu option by specifying 'v' followed by the choice 📋.
                 
                             Available menu options:
-                            - v12: BUTTON + CHANNEL V2 📱 + 📺
-                            - v11: BUTTON + CHANNEL 📱 + 📺
-                            - v10: ONLY BUTTON 🔘
-                            - v9: CHANNEL + FAKE THUMBNAIL V2 📺 + 🖼️
-                            - v8: CHANNEL + FAKE THUMBNAIL 📺 + 🖼️
                             - v7: FAKE THUMBNAIL + DOCUMENT 🖼️ + 📄
                             - v6: FAKE PAYMENT 💳
                             - v5: CALL SCHEDULE 📞📅
@@ -15328,7 +15335,7 @@ case 'allmenu': {
   return replygcxlicon(`
 ╭─「 ${global.botname} · ${global.botversion} 」
 ┃  📥 𝘿𝙊𝙒𝙉𝙇𝙊𝘼𝘿 𝙕𝙊𝙉𝙀 : ${prefix}ytmp3 · ${prefix}ytmp4 · ${prefix}tiktok · ${prefix}instagram · ${prefix}megaupinfo
-┃  🎧 𝙈𝙐𝙎𝙄𝘾 𝙐𝙉𝙄𝙑𝙀𝙍𝙎𝙀 : ${prefix}play · ${prefix}song · ${prefix}lyricsapi
+┃  🎧 𝙈𝙐𝙎𝙄𝘾 𝙐𝙉𝙄𝙑𝙀𝙍𝙎𝙀 : ${prefix}play · ${prefix}song · ${prefix}play2 · ${prefix}song2 · ${prefix}lyricsapi
 ┃  🤖 𝘼𝙄 𝙄𝙉𝙏𝙀𝙇𝙇𝙄𝙂𝙀𝙉𝘾𝙀 : ${prefix}epai · ${prefix}ai · ${prefix}gpt
 ┃  🔎 𝙎𝙀𝘼𝙍𝘾𝙃 𝙀𝙉𝙂𝙄𝙉𝙀 : ${prefix}epytsearch · ${prefix}githubinfo · ${prefix}define
 ┃  🖼️ 𝙄𝙈𝘼𝙂𝙀 𝙇𝘼𝘽 : ${prefix}sticker · ${prefix}remini · ${prefix}lexica

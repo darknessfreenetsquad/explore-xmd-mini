@@ -89,14 +89,16 @@ if (/mongo/.test(global.tempatDB)) {
 		data = {}
 		file = path.join(process.cwd(), 'database', global.tempatDB);
 		
-		read = async () => {
-			let data;
-			if (fs.existsSync(this.file)) {
-				data = JSON.parse(fs.readFileSync(this.file))
-			} else {
-				fs.writeFileSync(this.file, JSON.stringify(this.data, null, 2))
-				data = this.data
-			}
+			read = async () => {
+				let data;
+				if (fs.existsSync(this.file)) {
+					data = JSON.parse(fs.readFileSync(this.file))
+				} else {
+					const dirname = path.dirname(this.file)
+					if (!fs.existsSync(dirname)) fs.mkdirSync(dirname, { recursive: true })
+					fs.writeFileSync(this.file, JSON.stringify(this.data, null, 2))
+					data = this.data
+				}
 			return data
 		}
 		

@@ -25,9 +25,11 @@ Never commit the `session/` directory or a WhatsApp credential file.
 
 ## APIs and dependencies
 
-Baileys is already declared as `@whiskeysockets/baileys`; no separate WhatsApp API key is required for the linked-device method. The bot does require Node.js, FFmpeg, and the npm dependencies in `package.json`. MongoDB is optional and is only needed if the database mode is changed to a MongoDB URI.
+Baileys is pinned to the tested `@whiskeysockets/baileys@6.7.22` line; do not replace it with `latest` without completing a separate v7 compatibility migration. The repository supplies a local compatibility store because the installed Baileys line does not export `makeInMemoryStore`. No separate WhatsApp API key is required for the linked-device method. MongoDB is optional and is only needed if the database mode is changed to a MongoDB URI.
 
 The following commands need optional credentials or may depend on third-party endpoints: weather needs `OPENWEATHER_API_KEY`, movie search needs `OMDB_API_KEY`, Tenor emoji features need `TENOR_API_KEY`, and legacy downloader/AI compatibility commands use the provider variables documented in `.env.example`. These keys are intentionally blank by default. Some downloader and scraper features call public third-party sites and may stop working if those sites change; they are not guaranteed APIs.
+
+To enable the tested KnightBot music path, set `KNIGHTBOT_API_KEY` in `.env` (the provider documents `knight` as its public key) and use `.play2 <song name or YouTube URL>` or `.song2 <song name or YouTube URL>`. Song names are resolved through the existing YouTube search helper before KnightBot receives the selected URL. If KnightBot is unavailable or times out, the command falls back to the existing BK9 provider. The provider's hosted audio URLs are temporary, so the bot sends the remote MP3 directly and does not retain local temporary files.
 
 ## Verified optional commands
 

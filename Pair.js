@@ -195,7 +195,7 @@ button{width:100%;border:0;border-radius:10px;padding:15px;margin-top:13px;backg
 <section class="hero"><div class="orb"><span>⌘</span></div><h1>𝙀𝙓𝙋𝙇𝙊𝙍𝙀 <b>𝙈𝘿</b></h1><p class="sub">WHATSAPP PAIRING TERMINAL</p></section>
 <section class="grid"><div class="panel"><h2>// INITIALIZE CONNECTION</h2>
 <p class="hint">Enter your WhatsApp number with country code. Digits only, for example 27821234567.</p>
-<form id="pairForm"><label for="phone">WHATSAPP NUMBER</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="27XXXXXXXXX" minlength="8" maxlength="15" required><button id="pairBtn" type="submit">GENERATE PAIRING CODE</button></form>
+<form id="pairForm"><label for="phone">WHATSAPP NUMBER</label><input id="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="27XXXXXXXXX" minlength="8" maxlength="15" required><label for="pairKey" style="margin-top:14px">PAIRING API KEY <span style="color:#56717c">(only if configured)</span></label><input id="pairKey" type="password" autocomplete="off" placeholder="Leave blank when disabled"><button id="pairBtn" type="submit">GENERATE PAIRING CODE</button></form>
 <div id="result" role="status" aria-live="polite"><div class="hint">YOUR LINKING CODE</div><div id="code"></div><button id="copyCodeBtn" type="button">COPY CODE</button><div id="message"></div></div><p id="error" class="hint" role="status" style="margin:14px 0 0"></p></div>
 <aside class="panel"><h2>// CONNECTION STATUS</h2>
 <div class="statusrow"><span>WHATSAPP</span><span class="value" id="connection">CHECKING...</span></div><div class="statusrow"><span>PAIRING SERVICE</span><span class="value">READY</span></div><div class="statusrow"><span>ENGINE</span><span class="value">BAILEYS</span></div>
@@ -231,7 +231,7 @@ form.addEventListener('submit', async event => {
   try {
     const { response, data } = await fetchJsonWithTimeout('/api/pair', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: (() => { const headers = { 'Content-Type': 'application/json' }; const pairKey = document.getElementById('pairKey').value.trim(); if (pairKey) headers['x-pair-key'] = pairKey; return headers; })(),
       body: JSON.stringify({ phone: document.getElementById('phone').value })
     }, 50000);
     if (!response.ok || !data.success) throw new Error(data.message || 'Pairing request failed.');
