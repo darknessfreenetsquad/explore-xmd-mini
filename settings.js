@@ -2,21 +2,24 @@
 
 const ownerNumber = String(process.env.OWNER_NUMBER || '').replace(/\D/g, '');
 
-global.ytname = process.env.YT_NAME || 'EXPLORE-MINI';
+global.botversion = process.env.BOT_VERSION || '𝙑𝟭';
+global.developer = process.env.DEVELOPER_NAME || '𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎';
+global.footer = process.env.BOT_FOOTER || '© 𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎';
+global.ytname = process.env.YT_NAME || '𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿';
 global.socialm = process.env.GITHUB_USERNAME || 'GitHub: darknessfreenetsquad';
 global.location = process.env.LOCATION || '';
 global.SESSION_ID = process.env.SESSION_ID || '';
-global.botname = process.env.BOT_NAME || 'EXPLORE-MINI';
+global.botname = process.env.BOT_NAME || '𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿';
 global.ownernumber = ownerNumber ? [ownerNumber] : [];
 global.ownername = process.env.OWNER_NAME || 'Sibongakonke Thalente';
 global.owner = ownerNumber ? [`${ownerNumber}@s.whatsapp.net`] : [];
 global.websitex = process.env.WEBSITE_URL || 'https://github.com/darknessfreenetsquad/explore-xmd-mini';
 global.wagc = process.env.WHATSAPP_CHANNEL || '';
 global.themeemoji = process.env.THEME_EMOJI || '⛩';
-global.wm = process.env.WATERMARK || 'EXPLORE-MINI';
+global.wm = process.env.WATERMARK || global.botname;
 global.botscript = process.env.SCRIPT_LINK || 'https://github.com/darknessfreenetsquad/explore-xmd-mini';
-global.packname = process.env.PACK_NAME || 'EXPLORE-MINI';
-global.author = process.env.AUTHOR_NAME || 'Made by Sibongakonke Thalente';
+global.packname = process.env.PACK_NAME || global.botname;
+global.author = process.env.AUTHOR_NAME || global.developer;
 global.creator = ownerNumber ? `${ownerNumber}@s.whatsapp.net` : '';
 global.xprefix = process.env.XPREFIX || '.';
 global.premium = ownerNumber ? [ownerNumber] : [];

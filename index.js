@@ -97,12 +97,12 @@ console.log(
 );
 
 console.log(chalk.white.bold(`${chalk.gray.bold("📃  Information :")}         
-✉️  Script : EXPLORE-MINI
+✉️  Script : ${global.botname} ${global.botversion}
 ✉️  Owner : Sibongakonke Thalente
 ✉️  Gmail : salmansheikh2500@gmail.com
 ✉️  Instagram : ahmmikun
 
-${chalk.green.bold("Ｐｏｗｅｒｅｄ Ｂｙ ＸＬＩＣＯＮ ＢＯＴＺ")}\n`));
+${chalk.green.bold(`${global.botname} · ${global.botversion}`)}\n${global.footer}\n`));
 
 async function startXliconBot() {
     //------------------------------------------------------
@@ -181,7 +181,8 @@ async function startXliconBot() {
             }
         }
         if (connection == 'open') {
-            console.log('Connected to : ' + JSON.stringify(XliconBotInc.user, null, 2));
+            console.log(`${global.botname} ${global.botversion} connected · ${global.footer}`);
+            console.log('Connected account: ' + JSON.stringify(XliconBotInc.user, null, 2));
         } else if (receivedPendingNotifications == 'true') {
             console.log('Please wait About 1 Minute...');
         }

@@ -1,6 +1,6 @@
-# EXPLORE-MINI
+# 𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿 · 𝙑𝟭
 
-EXPLORE-MINI is a WhatsApp multi-device bot based on Baileys. The imported EXPLORE-MINI command set is included, with secrets removed and runtime identity, themes, sessions, and API keys moved to environment variables.
+𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿 is a WhatsApp multi-device bot based on Baileys. The imported command set is included, with secrets removed and runtime identity, themes, sessions, and API keys moved to environment variables.
 
 ## Pairing
 
@@ -27,12 +27,21 @@ Never commit the `session/` directory or a WhatsApp credential file.
 
 Baileys is already declared as `@whiskeysockets/baileys`; no separate WhatsApp API key is required for the linked-device method. The bot does require Node.js, FFmpeg, and the npm dependencies in `package.json`. MongoDB is optional and is only needed if the database mode is changed to a MongoDB URI.
 
-The following commands need optional credentials or may depend on third-party endpoints: weather needs `OPENWEATHER_API_KEY`, movie search needs `OMDB_API_KEY`, Tenor emoji features need `TENOR_API_KEY`, and the legacy downloader/AI commands use `XLICON_API_BASE` plus `XLICON_API_KEY`. These keys are intentionally blank by default. Some downloader and scraper features call public third-party sites and may stop working if those sites change; they are not guaranteed APIs.
+The following commands need optional credentials or may depend on third-party endpoints: weather needs `OPENWEATHER_API_KEY`, movie search needs `OMDB_API_KEY`, Tenor emoji features need `TENOR_API_KEY`, and legacy downloader/AI compatibility commands use the provider variables documented in `.env.example`. These keys are intentionally blank by default. Some downloader and scraper features call public third-party sites and may stop working if those sites change; they are not guaranteed APIs.
 
 ## Verified optional commands
 
 - `.nsfwcheck <text>` (aliases: `.moderate`, `.textcheck`) checks text with OmegaTech and returns a clean/profanity verdict.
 - `.megaupinfo <megaup.net URL>` (alias: `.megainfo`) returns MegaUp filename and size metadata only. It does not download files because the provider download URL currently returns a Cloudflare challenge.
+
+The following EliteProTech commands passed live endpoint tests and are optional:
+
+- `.epai <prompt>` (alias: `.eliteai`) asks the EliteProTech AI endpoint.
+- `.epytsearch <query>` (alias: `.ytfind`) searches YouTube and returns up to five links.
+- `.epcurrency <amount> <from> <to>` (alias: `.convertcurrency`) converts currencies, while `.epcurrency list` lists available currencies.
+- `.eplyrics <song or artist>` (alias: `.lyricsapi`) searches lyrics.
+- `.epgithub <username>` (alias: `.githubinfo`) looks up a GitHub profile.
+- `.eliteapimenu` opens an interactive list of the optional commands.
 
 Examples:
 
@@ -48,7 +57,7 @@ These commands use short request timeouts and graceful error messages. They are 
 
 ## Branding
 
-Set `BOT_NAME`, `OWNER_NAME`, `OWNER_NUMBER`, `WATERMARK`, `AUTHOR_NAME`, `THEME_EMOJI`, and link variables in `.env`. The current safe defaults use **EXPLORE-MINI** and **Sibongakonke Thalente**. No private phone number, session, or API key is stored in the repository.
+Set `BOT_NAME`, `BOT_VERSION`, `DEVELOPER_NAME`, `BOT_FOOTER`, `OWNER_NAME`, `OWNER_NUMBER`, `WATERMARK`, `AUTHOR_NAME`, `THEME_EMOJI`, and link variables in `.env`. The safe defaults are **𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿 · 𝙑𝟭** with **© 𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎** as the footer/sticker credit. No private phone number, session, or API key is stored in the repository.
 
 ## Security note
 

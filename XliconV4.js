@@ -17,11 +17,11 @@
 //                                                                                                      //
 //══════════════════════════════════════════════════════════════════════════════════════════════════════//
 /**
- * EXPLORE-MINI BOT
+ * 𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿 · 𝙑𝟭 BOT
  * 
- * @project_name EXPLORE-MINI
+ * @project_name EXPLORE MD
  * @version 4.0
- * @description EXPLORE-MINI, A Multi-functional WhatsApp user bot.
+ * @description EXPLORE MD, a multi-functional WhatsApp user bot.
  * @base DGXeon
  * @re-upload recode copy code give credit ya :)
  * @author salmanytofficial
@@ -32,7 +32,7 @@
  * @whatsapp +923184070915
  * @created_by DGXeon
  * @credit_to Xeon
- * @copyright © 2024 XLICON-V3-MD
+ * @copyright © 𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎
  */
 
 
@@ -135,6 +135,7 @@ const { gameSlot, gameCasinoSolo, gameMerampok, gameTangkapOr, daily, transferLi
 const { pinterest, wallpaper, wikimedia, quotesAnime, happymod, umma, ringtone, jadwalsholat, styletext } = require('./lib/scraper');
 const { formatp, formatDate, getTime, isUrl, sleep, clockString, runtime, fetchJson, getBuffer, jsonformat, format, webApi, parseMention, generateProfilePicture, getRandom, getGroupAdmins, readFileTxt, readFileJson, getHashedPassword, generateAuthToken, generateToken, batasiTeks, randomText, isEmoji, getAllHTML, fetchBuffer, GIFBufferToVideoBuffer } = require('./lib/function');
 const { detectText, megaupInfo } = require('./lib/omegatech');
+const { chat: eliteChat, youtubeSearch: eliteYoutubeSearch, currencyList: eliteCurrencyList, convertCurrency: eliteConvertCurrency, lyrics: eliteLyrics, githubUser: eliteGithubUser } = require('./lib/eliteprotech');
 //---------------------------------------------------------------------------------------------------------------------------//
 
 // Read Database
@@ -446,7 +447,7 @@ const isQuotedDocument = type === 'extendedTextMessage';
         
         // 🔄 Auto Set Bio 🔄
 	if (db.settings[botNumber].autobio) {
-            XliconBotInc.updateProfileStatus(`🚀 ${botname} is Live! 🎉\n\n           🕒 𝙐𝙥𝙩𝙞𝙢𝙚: 𝘙𝘶𝘯𝘯𝘪𝘯𝘨 𝘍𝘰𝘳 ${runtime(process.uptime())} ⏳\n\n                               ©XLICON BOT INC ⛩️`).catch(_ => _);
+            XliconBotInc.updateProfileStatus(`🚀 ${botname} is Live! 🎉\n\n           🕒 𝙐𝙥𝙩𝙞𝙢𝙚: 𝘙𝘶𝘯𝘯𝘪𝘯𝘨 𝘍𝘰𝘳 ${runtime(process.uptime())} ⏳\n\n                               ${global.footer} ⛩️`).catch(_ => _);
         }
 
         //auto type
@@ -1270,8 +1271,9 @@ if (global.db.users[m.sender].afkTime > -1) {
 
 		//reply
         async function replygcxlicon(teks) {
+            const brandedText = typeof teks === 'string' && !teks.includes(global.footer) ? `${teks}\n\n${global.footer}` : teks;
             if (typereply === 'v1') {
-               m.reply(teks)
+               m.reply(brandedText)
 
             } else if (typereply === 'v2') {
                 XliconBotInc.sendMessage(m.chat, {
@@ -1279,25 +1281,25 @@ if (global.db.users[m.sender].afkTime > -1) {
                         externalAdReply: {
                             showAdAttribution: true,
                             title: botname,
-                            body: ownername,
+                            body: global.footer,
                             previewType: "PHOTO",
                             thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
                             sourceUrl: wagc
                         }
                     },
-                    text: teks
+                    text: brandedText
                 }, {
                     quoted: m
                 });
 
             } else if (typereply === 'v3') {
                XliconBotInc.sendMessage(m.chat, {
-                  text: teks,
+                  text: brandedText,
                   contextInfo: {
                      externalAdReply: {
                         showAdAttribution: true,
                         title: botname,
-                        body: ownername,
+                        body: global.footer,
                         thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
                         sourceUrl: websitex,
                         mediaType: 1,
@@ -1307,7 +1309,7 @@ if (global.db.users[m.sender].afkTime > -1) {
                }, { quoted: m })
 
             } else if (typereply === 'v4') {
-                replygcxlicon2(teks)
+                replygcxlicon2(brandedText)
             }
         }
 
@@ -1325,7 +1327,7 @@ newsletterJid: "120363232303807350@newsletter",
 externalAdReply: {  
 showAdAttribution: true,
 title: botname,
-body: ownername,
+body: global.footer,
 thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
 sourceUrl: websitex
 },
@@ -1560,7 +1562,7 @@ case 'nsfwcheck': case 'moderate': case 'textcheck': {
     const result = await detectText(text);
     const data = result.data || {};
     const verdict = data.isClean ? 'CLEAN' : 'PROFANITY DETECTED';
-    return replygcxlicon(`EXPLORE-MINI text check\n\nVerdict: ${verdict}\nProvider: ${data.provider || 'OmegaTech'}\nMatches: ${(data.matches || []).join(', ') || 'none'}`);
+    return replygcxlicon(`${global.botname} text check\n\nVerdict: ${verdict}\nProvider: ${data.provider || 'OmegaTech'}\nMatches: ${(data.matches || []).join(', ') || 'none'}`);
   } catch (error) {
     console.error('[OmegaTech NSFW] ', error.message);
     return replygcxlicon('Text moderation is temporarily unavailable.');
@@ -1587,6 +1589,80 @@ break;
 
 //█▀▀ █▀▀ ▄▀▄ █▀█ █▀▀ █▄█   █▀▀ █▀█ █▄ ▄█ █▄ ▄█ ▄▀▄ █▀▄ █▄ █ █▀▀ 
 //▄██ ██▄ █▀█ █▀▄ █▄▄ █ █   █▄▄ █▄█ █ ▀ █ █ ▀ █ █▀█ █▄▀ █ ▀█ ▄██ 
+
+case 'epai': case 'eliteai': {
+  if (!text) return replygcxlicon(`Usage: ${prefix + command} <prompt>`);
+  try {
+    const result = await eliteChat(text);
+    return replygcxlicon(`${global.botname} ${global.botversion} AI\n\n${result.text || result.result || 'No response returned.'}\n\nProvider: EliteProTech`);
+  } catch (error) {
+    console.error('[EliteProTech AI] ', error.message);
+    return replygcxlicon('AI service is temporarily unavailable. Please try again later.');
+  }
+}
+break;
+case 'epytsearch': case 'ytfind': {
+  if (!text) return replygcxlicon(`Usage: ${prefix + command} <YouTube search>`);
+  try {
+    const result = await eliteYoutubeSearch(text);
+    const videos = result.results?.videos || [];
+    if (!videos.length) return replygcxlicon('No YouTube videos found for that search.');
+    const lines = videos.slice(0, 5).map((video, index) => `${index + 1}. ${video.title || 'Untitled'}\n${video.url || ''}`).join('\n\n');
+    return replygcxlicon(`YouTube results for: ${text}\n\n${lines}\n\nProvider: EliteProTech`);
+  } catch (error) {
+    console.error('[EliteProTech YouTube] ', error.message);
+    return replygcxlicon('YouTube search is temporarily unavailable. Please try again later.');
+  }
+}
+break;
+case 'epcurrency': case 'convertcurrency': {
+  if (text.toLowerCase() === 'list') {
+    try {
+      const result = await eliteCurrencyList();
+      const currencies = (result.currencies || []).slice(0, 40).map(item => `${item.iso_code}: ${item.name}`).join('\n');
+      return replygcxlicon(`Available currencies (first 40)\n\n${currencies || 'No currencies returned.'}\n\nTotal: ${result.count || result.currencies?.length || 0}\nProvider: EliteProTech`);
+    } catch (error) {
+      console.error('[EliteProTech Currency List] ', error.message);
+      return replygcxlicon('Currency list is temporarily unavailable.');
+    }
+  }
+  const [amount, from, to] = text.trim().split(/\s+/);
+  if (!amount || !from || !to) return replygcxlicon(`Usage: ${prefix + command} <amount> <from> <to>\nExample: ${prefix + command} 100 USD ZAR\nOr: ${prefix + command} list`);
+  try {
+    const result = await eliteConvertCurrency(amount, from, to);
+    return replygcxlicon(`Currency conversion\n\n${result.amount} ${result.from} = ${result.converted} ${result.to}\nRate: ${result.rate}\nDate: ${result.date || 'today'}\nProvider: EliteProTech`);
+  } catch (error) {
+    console.error('[EliteProTech Currency] ', error.message);
+    return replygcxlicon('Currency conversion failed. Check the amount and three-letter currency codes.');
+  }
+}
+break;
+case 'eplyrics': case 'lyricsapi': {
+  if (!text) return replygcxlicon(`Usage: ${prefix + command} <song title or artist>`);
+  try {
+    const result = await eliteLyrics(text);
+    const song = result.result?.[0];
+    if (!song) return replygcxlicon(`No lyrics result found for "${text}".`);
+    const lyricsText = song.plainLyrics || song.syncedLyrics || 'Lyrics are not available for this result.';
+    return replygcxlicon(`🎵 ${song.trackName || text}\nArtist: ${song.artistName || 'Unknown'}\nAlbum: ${song.albumName || 'Unknown'}\n\n${lyricsText}\n\nProvider: EliteProTech`);
+  } catch (error) {
+    console.error('[EliteProTech Lyrics] ', error.message);
+    return replygcxlicon('Lyrics search is temporarily unavailable.');
+  }
+}
+break;
+case 'epgithub': case 'githubinfo': {
+  if (!text) return replygcxlicon(`Usage: ${prefix + command} <GitHub username>`);
+  try {
+    const result = await eliteGithubUser(text);
+    const user = result.result || {};
+    return replygcxlicon(`GitHub profile\n\nUsername: ${user.username || text}\nName: ${user.fullName || 'Unknown'}\nFollowers: ${user.followers || 'Unknown'}\nFollowing: ${user.following || 'Unknown'}\nRepositories: ${user.repositories || user.repos || 'Unknown'}\nProfile: ${user.profile || user.url || `https://github.com/${text.replace(/^@/, '')}`}\n\nProvider: EliteProTech`);
+  } catch (error) {
+    console.error('[EliteProTech GitHub] ', error.message);
+    return replygcxlicon('GitHub lookup is temporarily unavailable or the username was not found.');
+  }
+}
+break;
 
 case 'google': {
   if (!q) return replygcxlicon(`❗ Example : ${prefix + command} ${botname}`);
@@ -2102,7 +2178,7 @@ case 'yomamajoke': {
       await XliconBotInc.sendMessage(m.chat, {
           image: { url: imageUrl },
           caption: `*Yo Mama Joke 😂:*\n\n${yoMamaJoke}`,
-          footer: 'EXPLORE-MINI'
+          footer: global.footer
       });
   } catch (error) {
       console.error('API Fetch Error:', error);
@@ -2129,7 +2205,7 @@ break;
       await XliconBotInc.sendMessage(m.chat, {
           image: { url: imageUrl },
           caption: factText,
-          footer: botname
+          footer: global.footer
       });
   } catch (error) {
       console.error('Error fetching fact:', error);
@@ -2199,7 +2275,7 @@ case 'dogcheck': case 'coolcheck':
 case 'waifucheck': {
     // Ensure someone is tagged
     if (!m.mentionedJid || m.mentionedJid.length === 0) {
-        return replygcxlicon(`Please mention someone to check! Example: ${prefix + command} @Xlicon`);
+        return replygcxlicon(`Please mention someone to check! Example: ${prefix + command} @reddragon-dfs`);
     }
 
     // Generate a random percentage
@@ -2246,7 +2322,7 @@ case 'uglycheck':
 case 'handsomecheck': {
     // Ensure someone is tagged
     if (!m.mentionedJid || m.mentionedJid.length === 0) {
-        return replygcxlicon(`Please mention someone to check! Example: ${prefix + command} @Xlicon`);
+        return replygcxlicon(`Please mention someone to check! Example: ${prefix + command} @reddragon-dfs`);
     }
 
     // Generate a random percentage
@@ -2285,7 +2361,7 @@ break;
   
       case 'charactercheck': {
         if (!m.mentionedJid || m.mentionedJid.length === 0) {
-            return replygcxlicon(`Please tag someone! Example: ${prefix + command} @Xlicon`);
+            return replygcxlicon(`Please tag someone! Example: ${prefix + command} @reddragon-dfs`);
         }
     
         const traits = [
@@ -2333,7 +2409,7 @@ break;
   case 'beautifulcheck': {
     // Ensure someone is tagged
     if (!m.mentionedJid || m.mentionedJid.length === 0) {
-        return replygcxlicon(`Please tag someone! Example: ${prefix + command} @Xlicon`);
+        return replygcxlicon(`Please tag someone! Example: ${prefix + command} @reddragon-dfs`);
     }
 
     // Generate a random percentage
@@ -2419,7 +2495,7 @@ case 'pickupline': {
       await XliconBotInc.sendMessage(m.chat, {
           image: { url: imageUrl },
           caption: pickupLine,
-          footer: 'EXPLORE-MINI'
+          footer: global.footer
       });
   } catch (error) {
       console.error('Error in pickupline command:', error);
@@ -2663,7 +2739,7 @@ case 'checkme': {
 
   const profile = `
 *≡═《𝗖𝗵𝗲𝗰𝗸 𝗽𝗿𝗼𝗳𝗶𝗹𝗲 𝗳𝗼𝗿 @${bet.split('@')[0]}》═≡*
-*🤖 Bot Name: EXPLORE-MINI*
+*🤖 Bot Name: ${global.botname} · ${global.botversion}*
 
 *🧑‍🤝‍🧑 𝗡𝗮𝗺𝗲:* ${m.pushName}
 *⚡ 𝗖𝗵𝗮𝗿𝗮𝗰𝘁𝗲𝗿𝗶𝘀𝘁𝗶𝗰:* ${sipat}
@@ -4689,7 +4765,7 @@ case 'ytmp4': case 'ytvideo': case 'ytplayvideo': {
                    `👎 *Dislikes:* ${dislikes}\n` +
                    `📆 *Uploaded On:* ${hasil.uploadDate}\n\n` +
                    `💻 *SERVER:* KALI LINUX\n` +
-                   `🔻 *DOWNLOADED BY EXPLORE-MINI 🔻*\n\n` +
+                   `🔻 *DOWNLOADED BY 𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿 🔻*\n\n` +
                    `✨ *Enjoy your video!* ✨`
       }, { quoted: m });
   } catch (err) {
@@ -4770,13 +4846,13 @@ case 'ytv': {
     const videoChannel = videoDetails.channel;
 
     // Create a caption with video details
-    const caption = `*_DOWNLOADED BY XLICON V4 MD_*\n\n` +
+    const caption = `*_DOWNLOADED BY 𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿_*\n\n` +
       `🎬 *Title*: _${videoTitle}_\n` +
       `🔗 *YouTube URL*: _${videoLink}_\n` +
       `⏳ *Duration*: _${videoDuration}_\n` +
       `👀 *Views*: _${videoViews}_\n` +
       `📺 *Channel*: _${videoChannel}_\n` +
-      `✨ *Enjoy your video!* 🎥\n🔥 *Powered by Xlicon Bot* 💻`;
+      `✨ *Enjoy your video!* 🎥\n🔥 *© 𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎* 💻`;
 
     // Send the video to the chat
     await XliconBotInc.sendMessage(m.chat, {
@@ -4809,7 +4885,7 @@ case 'yta2': {
         }
 
         const audioLink = hasil.result.audio;
-        const caption = `*_DOWNLOADED BY XLICON V4 MD_*\n\n🎵 *Title*: _${hasil.result.title}_\n✨ *Enjoy your audio!* 🎶\n🔥 *Powered by Xlicon Bot* 💻`;
+        const caption = `*_DOWNLOADED BY 𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿_*\n\n🎵 *Title*: _${hasil.result.title}_\n✨ *Enjoy your audio!* 🎶\n🔥 *© 𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎* 💻`;
 
         // Send caption to the user
         await replygcxlicon(caption);
@@ -4854,9 +4930,9 @@ case 'ytv2': {
     const { title, dl: videoUrl } = apiResponse.data;
 
     // Create a caption
-    const caption = `🎬 *Downloaded by Xlicon v4 MD*\n\n` +
+    const caption = `🎬 *Downloaded by 𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿*\n\n` +
       `🎥 *Title*: _${title}_\n` +
-      `✨ *Enjoy your video!* 🎉\n🔥 *Powered by Xlicon Bot* 💻`;
+      `✨ *Enjoy your video!* 🎉\n🔥 *© 𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎* 💻`;
 
     // Send the video
     await XliconBotInc.sendMessage(m.chat, {
@@ -4893,10 +4969,10 @@ case 'likee': case 'likeedl': {
     const videoWithWatermark = videoDetails.withWatermark;
     const videoWithoutWatermark = videoDetails.withoutwatermark;
 
-    const caption = `*_DOWNLOADED BY XLICON V4 MD_*\n\n` +
+    const caption = `*_DOWNLOADED BY 𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿_*\n\n` +
       `🎬 *Title*: _${videoTitle}_\n` +
       `📺 *Watch Video*: _${text}_\n` +
-      `✨ *Enjoy your video!* 🎥\n🔥 *Powered by Xlicon Bot* 💻`;
+      `✨ *Enjoy your video!* 🎥\n🔥 *© 𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎* 💻`;
 
     // Send the video (choose watermark-free or watermark version)
     await XliconBotInc.sendMessage(m.chat, {
@@ -4935,12 +5011,12 @@ case 'capcut': case 'capcutdl': {
     const videoThumbnail = videoDetails.thumbnail || '';
     const videoUrl = videoDetails.video;
 
-    const caption = `*_DOWNLOADED BY XLICON V4 MD_*\n\n` +
+    const caption = `*_DOWNLOADED BY 𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿_*\n\n` +
       `🎬 *Title*: _${videoTitle}_\n` +
       `📝 *Description*: _${videoDescription}_\n` +
       `✨ *Usage*: _${videoUsage}_\n` +
       `📺 *Watch Video*: _${text}_\n` +
-      `✨ *Enjoy your video!* 🎥\n🔥 *Powered by Xlicon Bot* 💻`;
+      `✨ *Enjoy your video!* 🎥\n🔥 *© 𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎* 💻`;
 
     // Send the video from CapCut
     await XliconBotInc.sendMessage(m.chat, {
@@ -5188,7 +5264,7 @@ case 'instagram': case 'insta': case 'ig': case 'igvideo': case 'igvid': {
     const thumbnail = api_response.data[0].thumbnail;
     
     // Caption for the video
-    const cap = `✨ *Enjoy your video!* 🎥\n🔥 *Powered by Xlicon Bot* 💻`;
+    const cap = `✨ *Enjoy your video!* 🎥\n🔥 *© 𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎* 💻`;
 
     // Send the Instagram video message
     await XliconBotInc.sendMessage(m.chat, {
@@ -5274,7 +5350,7 @@ case 'fb':
 ⏳ *Duration*: ${data.video.duration || "Unknown"}
 📹 *Quality*: ${video.quality}
 💾 *Format*: ${video.format}
-✨ *Enjoy your video!* 🎥\n🔥 *Powered by Xlicon Bot* 💻    
+✨ *Enjoy your video!* 🎥\n🔥 *© 𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎* 💻
 
     `.trim();
     
@@ -5320,7 +5396,7 @@ case 'fb':
 
 🔗 *Download Link:* ${downloadLink}
 
-✨ *Enjoy your video!* 🎥\n🔥 *Powered by Xlicon Bot* 💻
+✨ *Enjoy your video!* 🎥\n🔥 *© 𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎* 💻
 
 `;
 
@@ -6065,7 +6141,7 @@ case 'truth': {
   await XliconBotInc.sendMessage(m.chat, {
       image: { url: imageUrl },
       caption: truthMessage,
-      footer: 'EXPLORE-MINI',
+      footer: global.footer,
       quoted: m
   });
 }
@@ -6138,7 +6214,7 @@ case 'dare': {
   await XliconBotInc.sendMessage(m.chat, {
       image: { url: imageUrl },
       caption: dareMessage,
-      footer: 'EXPLORE-MINI',
+      footer: global.footer,
       quoted: m
   });
 }
@@ -6567,7 +6643,7 @@ case 'darky': {
 
         let message = response.message.replace(/GURUGPT V1/g, 'XLICON V4');
 
-        const reply = `🔥 *Xlicon AI Response* 🔥\n\n💡 *Result:* ${message}\n\n📝 *Your Request:* ${text}`;
+        const reply = `🔥 *𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿 AI Response* 🔥\n\n💡 *Result:* ${message}\n\n📝 *Your Request:* ${text}`;
 
         await XliconBotInc.sendMessage(m.chat, {
             image: { url: 'https://i.ibb.co/xz5JwB6/Xlicon-Pic.jpg' },
@@ -6602,7 +6678,7 @@ case 'bing': {
     let response = await (await fetch(apiUrl)).json();
     
     // Prepare the response text with emojis
-    const reply = `🔥 *Xlicon AI Response* 🔥\n\n💬 *Response:* ${response.result}\n\n📝 *Your Request:* ${text}`;
+    const reply = `🔥 *𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿 AI Response* 🔥\n\n💬 *Response:* ${response.result}\n\n📝 *Your Request:* ${text}`;
 
     // Image URL to use
     const imageUrl = 'https://i.ibb.co/xz5JwB6/Xlicon-Pic.jpg';
@@ -11318,7 +11394,7 @@ case 'animedl': {
 
       // Prepare video details message
       const animeName = animeId.replace(/-/g, ' ');
-      const caption = `📹 *Anime Video Downloaded*\n\n🌐 *Anime Website:* _Gogoanime_\n📂 *Anime Name:* _${animeName}_\n📅 *Episode No:* _${episode.trim()}_\n🆔 *Episode Id:* _${formattedText}_\n🌐 *Resolution:* _Auto_\n📜 *Subtitles Language:* _English_\n💻 *Server:* _Kali Linux_\n📅 *Download Date:* _${new Date().toLocaleDateString()}_\n⏰ *Download Time:* _${new Date().toLocaleTimeString()}_\n📥 *Downloaded By:* _EXPLORE-MINI_\n👤 *Feature By:* _Salman Ahmad_`;
+      const caption = `📹 *Anime Video Downloaded*\n\n🌐 *Anime Website:* _Gogoanime_\n📂 *Anime Name:* _${animeName}_\n📅 *Episode No:* _${episode.trim()}_\n🆔 *Episode Id:* _${formattedText}_\n🌐 *Resolution:* _Auto_\n📜 *Subtitles Language:* _English_\n💻 *Server:* _Kali Linux_\n📅 *Download Date:* _${new Date().toLocaleDateString()}_\n⏰ *Download Time:* _${new Date().toLocaleTimeString()}_\n📥 *Downloaded By:* _𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿_\n👤 *Feature By:* _Salman Ahmad_`;
 
       // Send video and details
       await XliconBotInc.sendMessage(m.chat, {
@@ -14428,7 +14504,7 @@ list.push({
                             externalAdReply: {
                                 showAdAttribution: true,
                                 title: botname,
-                                body: ownername,
+                                body: global.footer,
                                 thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
                                 sourceUrl: wagc,
                                 mediaType: 1,
@@ -15066,67 +15142,64 @@ break
             const a = db.users[sender]
             const me = m.sender
 			const xmenu_oh = `
-╭───❍「 *🤖 GREETING* 」
-│ ✨ *Hello!* 👋
-│ 🏷️ *Name* : ${m.pushName || 'No Name'}
-│ 🎉 *${xliconytimewisher}* 😄
-╰───────────❍
-${readmore}
-╭───❍「 *👤 USER INFO* 」
-│ 🪪 *Name* : ${m.pushName || 'No Name'}
-│ 📱 *Number* : +${me.split('@')[0]}
-│ 🆔 *ID* : @${m.sender.split('@')[0]}
-│ 🌟 *Status* : ${isVip ? 'VIP' : isPremium ? 'PREMIUM' : 'FREE'}
-│ 🎯 *Limit* : ${isVip ? 'VIP' : global.db.users[m.sender].limit}
-│ 💰 *Money* : ${global.db.users[m.sender]?.uang.toLocaleString('en-IN') || '0'}
-╰───────────❍
+╭─「 ${global.botname} · ${global.botversion} 」
+┃  ✦ 𝙍𝙀𝘿 𝙎𝙄𝙂𝙉𝘼𝙇 · 𝙎𝙔𝙎𝙏𝙀𝙈 𝙊𝙉𝙇𝙄𝙉𝙀
+┃  👋 𝙃𝙚𝙡𝙡𝙤: ${m.pushName || 'Guest'}
+┃  ⚡ 𝙎𝙥𝙚𝙚𝙙: ${latensie.toFixed(4)} ms
+┃  ⏱️ 𝙐𝙥𝙩𝙞𝙢𝙚: ${runtime(process.uptime())}
+╰━━━━━━━━━━━━━━━━━━╯
 
-╭───❍「 *📊 BOT INFO* 」
-│ ⚡ *Speed* : ${latensie.toFixed(4)} ms
-│ ⏳ *Runtime* : ${runtime(process.uptime())}
-│ 🏠 *Host* : ${os.hostname()}
-│ 💻 *Platform* : ${os.platform()}
-│ 🤖 *Bot Name* : ${global.botname}
-│ 👑 *Owner* : @${ownernumber[0].split('@')[0]}
-│ 🌐 *Mode* : ${XliconBotInc.public ? 'Public' : 'Self'}
-│ 👥 *Total Users* : ${Object.keys(global.db.users).length}
-│ 📈 *Total Hits* : ${global.db.settings[botNumber].totalhit}
-│ 💬 *Total Chats* : ${Object.keys(global.db.groups).length}
-│ ✳️ *Prefix* : ${xprefix}
-╰───────────❍
+╭─「 📥 𝘿𝙊𝙒𝙉𝙇𝙊𝘼𝘿 𝙕𝙊𝙉𝙀 」
+┃  ⌬ ─· ${prefix}ytmp3
+┃  ⌬ ─· ${prefix}ytmp4
+┃  ⌬ ─· ${prefix}tiktok
+┃  ⌬ ─· ${prefix}instagram
+┃  ⌬ ─· ${prefix}megaupinfo <URL>
+╰━━━━━━━━━━━━━━━━━━╯
 
-╭───❍「 *🕒 TIME INFO* 」
-│ 📅 *Date* : ${xdate}
-│ 📆 *Day* : ${xday}
-│ 🕰️ *Time* : ${xtime}
-╰───────────❍
+╭─「 🎧 𝙈𝙐𝙎𝙄𝘾 𝙐𝙉𝙄𝙑𝙀𝙍𝙎𝙀 」
+┃  ⌬ ─· ${prefix}play
+┃  ⌬ ─· ${prefix}song
+┃  ⌬ ─· ${prefix}lyricsapi <song>
+╰━━━━━━━━━━━━━━━━━━╯
 
-╭───❍「 *📜 MENU* 」
-│ 🗂️ ${prefix}allmenu
-│ 🔍 ${prefix}searchmenu
-│ 📥 ${prefix}downloadmenu
-│ 🎮 ${prefix}gamemenu
-│ 🎭 ${prefix}funmenu
-│ 🤖 ${prefix}aimenu
-│ 👥 ${prefix}groupmenu
-│ 👑 ${prefix}ownermenu
-│ 🔄 ${prefix}convertmenu
-│ 📃 ${prefix}listmenu
-│ 🛐 ${prefix}religionmenu
-│ 🎌 ${prefix}animemenu
-│ 🖼️ ${prefix}randomphotomenu
-│ 🎥 ${prefix}randomvideomenu
-│ 🖌️ ${prefix}stickermenu
-│ 💾 ${prefix}databasemenu
-│ 🛍️ ${prefix}storemenu
-│ 🔍 ${prefix}stalkermenu
-│ ⚙️ ${prefix}othermenu
-│ 🛡️ ${prefix}nsfwcheck <text>
-│ 🛡️ ${prefix}moderate <text>
-│ 🛡️ ${prefix}textcheck <text>
-│ 📄 ${prefix}megaupinfo <megaup.net URL>
-│ 📄 ${prefix}megainfo <megaup.net URL>
-╰───────────❍`
+╭─「 🤖 𝘼𝙄 𝙄𝙉𝙏𝙀𝙇𝙇𝙄𝙂𝙀𝙉𝘾𝙀 」
+┃  ⌬ ─· ${prefix}epai <prompt>
+┃  ⌬ ─· ${prefix}ai <prompt>
+┃  ⌬ ─· ${prefix}gpt <prompt>
+╰━━━━━━━━━━━━━━━━━━╯
+
+╭─「 🔎 𝙎𝙀𝘼𝙍𝘾𝙃 𝙀𝙉𝙂𝙄𝙉𝙀 」
+┃  ⌬ ─· ${prefix}epytsearch <query>
+┃  ⌬ ─· ${prefix}githubinfo <username>
+┃  ⌬ ─· ${prefix}define <word>
+╰━━━━━━━━━━━━━━━━━━╯
+
+╭─「 🖼️ 𝙄𝙈𝘼𝙂𝙀 𝙇𝘼𝘽 」
+┃  ⌬ ─· ${prefix}sticker
+┃  ⌬ ─· ${prefix}remini
+┃  ⌬ ─· ${prefix}lexica
+╰━━━━━━━━━━━━━━━━━━╯
+
+╭─「 👥 𝙂𝙍𝙊𝙐𝙋 𝘾𝙊𝙉𝙏𝙍𝙊𝙇 」
+┃  ⌬ ─· ${prefix}group
+┃  ⌬ ─· ${prefix}tagall
+┃  ⌬ ─· ${prefix}antilink
+╰━━━━━━━━━━━━━━━━━━╯
+
+╭─「 🛠️ 𝙎𝙔𝙎𝙏𝙀𝙈 𝙏𝙊𝙊𝙇𝙎 」
+┃  ⌬ ─· ${prefix}eliteapimenu
+┃  ⌬ ─· ${prefix}nsfwcheck <text>
+┃  ⌬ ─· ${prefix}textcheck <text>
+┃  ⌬ ─· ${prefix}sticker
+┃  ⌬ ─· ${prefix}readmore <left>|<right>
+╰━━━━━━━━━━━━━━━━━━╯
+
+╭─「 👑 𝙊𝙒𝙉𝙀𝙍 𝘾𝙊𝙉𝙎𝙊𝙇𝙀 」
+┃  ⌬ ─· ${prefix}owner
+╰━━━━━━━━━━━━━━━━━━╯
+
+${global.footer}`
 if (typemenu === 'v1') {
   XliconBotInc.sendMessage(m.chat, {
       image: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
@@ -15141,7 +15214,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -15192,7 +15265,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -15219,7 +15292,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -15232,1162 +15305,39 @@ if (typemenu === 'v1') {
 }
 
 
+break
+case 'eliteapimenu': {
+  const sections = [{
+    title: 'EliteProTech commands',
+    rows: [
+      { title: 'AI chat', description: 'Ask the optional AI endpoint', rowId: `${prefix}epai` },
+      { title: 'YouTube search', description: 'Search YouTube videos', rowId: `${prefix}epytsearch` },
+      { title: 'Currency tools', description: 'Convert currencies or send "list"', rowId: `${prefix}epcurrency` },
+      { title: 'Lyrics search', description: 'Search lyrics by song or artist', rowId: `${prefix}eplyrics` },
+      { title: 'GitHub profile', description: 'Look up a GitHub username', rowId: `${prefix}epgithub` }
+    ]
+  }];
+  return XliconBotInc.sendList(m.chat, sections, m, {
+    header: `${global.botname} optional APIs`,
+    body: `Choose a command. ${global.footer}`,
+    title: 'EliteProTech commands'
+  });
+}
 break
 case 'allmenu': {
-let xmenu_oh = `
-╭──❍「 *🤖 GREETING* 」❍
-├ ✨ *Hi 👋*
-├ 🏷️ *Name* : ${m.pushName || 'No Name'}
-├ 🎉 *${xliconytimewisher}* 😄
-╰─┬────❍ ${readmore}
-╭─┴❍「 *📖 GUIDE* 」❍
-├ 🅞 = 👑 *For Owner*
-├ 🅕 = 🌟 *For Free User*
-├ 🅟 = 💎 *For Premium User*
-╰─┬────❍
-╭─┴❍「 *👑 Owner* 」❍
-│${setv} ${prefix}delsession 🅞
-│${setv} ${prefix}update-repo 🅞
-│${setv} ${prefix}addbadword 🅞
-│${setv} ${prefix}delbadword 🅞
-│${setv} ${prefix}autoread 🅞
-│${setv} ${prefix}autobio 🅞
-│${setv} ${prefix}autotype 🅞
-│${setv} ${prefix}unavailable 🅞
-│${setv} ${prefix}autorecord 🅞
-│${setv} ${prefix}autorecordtype 🅞
-│${setv} ${prefix}autoswview 🅞
-│${setv} ${prefix}setautoblock 🅞
-│${setv} ${prefix}setantiforeign 🅞
-│${setv} ${prefix}autoblock 🅞
-│${setv} ${prefix}onlygc 🅞
-│${setv} ${prefix}onlypc 🅞
-│${setv} ${prefix}onlyindia 🅞
-│${setv} ${prefix}onlyindo 🅞
-│${setv} ${prefix}anticall 🅞
-│${setv} ${prefix}self 🅞
-│${setv} ${prefix}public 🅞
-│${setv} ${prefix}join 🅞
-│${setv} ${prefix}poll 🅞
-│${setv} ${prefix}spam 🅞
-│${setv} ${prefix}bc 🅞
-│${setv} ${prefix}bcgroup 🅞
-│${setv} ${prefix}setmenu 🅞
-│${setv} ${prefix}setimgmenu 🅞
-│${setv} ${prefix}setvidmenu 🅞
-│${setv} ${prefix}setgifmenu 🅞
-│${setv} ${prefix}setreply 🅞
-│${setv} ${prefix}resethit 🅞
-│${setv} ${prefix}resetuser 🅞
-│${setv} ${prefix}creategc 🅞
-│${setv} ${prefix}setexif 🅞
-│${setv} ${prefix}getexif 🅞
-│${setv} ${prefix}getautoblocknumber 🅞
-│${setv} ${prefix}getantiforeignnumber 🅞
-│${setv} ${prefix}userjid 🅞
-│${setv} ${prefix}setbotbio 🅞
-│${setv} ${prefix}delppbot 🅞
-│${setv} ${prefix}shutdown 🅞
-│${setv} ${prefix}setppbot 🅞
-│${setv} ${prefix}addprem 🅞
-│${setv} ${prefix}delprem 🅞
-│${setv} ${prefix}addowner 🅞
-│${setv} ${prefix}delowner 🅞
-│${setv} ${prefix}addvn 🅞
-│${setv} ${prefix}addapk 🅞
-│${setv} ${prefix}addzip 🅞
-│${setv} ${prefix}addpdf 🅞
-│${setv} ${prefix}delapk 🅞
-│${setv} ${prefix}delzip 🅞
-│${setv} ${prefix}delpdf 🅞
-│${setv} ${prefix}delvn 🅞
-│${setv} ${prefix}addsticker 🅞
-│${setv} ${prefix}delsticker 🅞
-│${setv} ${prefix}addimage 🅞
-│${setv} ${prefix}delimage 🅞
-│${setv} ${prefix}addvideo 🅞
-│${setv} ${prefix}delvideo 🅞
-│${setv} ${prefix}upswtext 🅞
-│${setv} ${prefix}upswvideo 🅞
-│${setv} ${prefix}upswimage 🅞
-│${setv} ${prefix}upswaudio 🅞
-│${setv} ${prefix}autosticker 🅞
-│${setv} ${prefix}block 🅞
-│${setv} ${prefix}unblock 🅞
-│${setv} ${prefix}leavegc 🅞
-│${setv} ${prefix}pushcontact 🅞
-│${setv} ${prefix}pushcontactv2 🅞
-│${setv} ${prefix}pushcontactv3 🅞
-│${setv} ${prefix}jpm 🅞
-│${setv} ${prefix}checkmember 🅞
-│${setv} ${prefix}post 🅞
-│${setv} ${prefix}clearchat 🅞
-│${setv} ${prefix}setprefix 🅞
-│${setv} $ 🅞
-│${setv} > 🅞
-│${setv} < 🅞
-╰─┬────❍
-╭─┴❍「 *👥 Group* 」❍
-│${setv} ${prefix}antibot 🅖
-│${setv} ${prefix}antiviewonce 🅖
-│${setv} ${prefix}readviewonce 🅖
-│${setv} ${prefix}welcome 🅖
-│${setv} ${prefix}adminevent 🅖
-│${setv} ${prefix}groupevent 🅖
-│${setv} ${prefix}antiforeign 🅖
-│${setv} ${prefix}antimedia 🅖
-│${setv} ${prefix}antiaudio 🅖
-│${setv} ${prefix}antivideo 🅖
-│${setv} ${prefix}antiimage 🅖
-│${setv} ${prefix}antidocument 🅖
-│${setv} ${prefix}antilocation 🅖
-│${setv} ${prefix}anticontact 🅖
-│${setv} ${prefix}antisticker 🅖
-│${setv} ${prefix}antipoll 🅖
-│${setv} ${prefix}antilink 🅖
-│${setv} ${prefix}antiemoji 🅖
-│${setv} ${prefix}antipromotion 🅖
-│${setv} ${prefix}antivirtex 🅖
-│${setv} ${prefix}grouplink 🅖
-│${setv} ${prefix}listadmin 🅖
-│${setv} ${prefix}invite 🅖
-│${setv} ${prefix}ephemeral 🅖
-│${setv} ${prefix}delete 🅖
-│${setv} ${prefix}setppgroup 🅖
-│${setv} ${prefix}delppgroup 🅖
-│${setv} ${prefix}setnamegc 🅖
-│${setv} ${prefix}setdesc 🅖
-│${setv} ${prefix}add 🅖
-│${setv} ${prefix}kick 🅖
-│${setv} ${prefix}promote 🅖
-│${setv} ${prefix}demote 🅖
-│${setv} ${prefix}kickall 🅖
-│${setv} ${prefix}promoteall 🅖
-│${setv} ${prefix}demoteall 🅖
-│${setv} ${prefix}getcontact 🅞
-│${setv} ${prefix}savecontact 🅞
-│${setv} ${prefix}sendcontact 🅞
-│${setv} ${prefix}contactag 🅞
-│${setv} ${prefix}hidetag 🅖
-│${setv} ${prefix}totag 🅖
-│${setv} ${prefix}tagall 🅖
-│${setv} ${prefix}editinfo 🅖
-│${setv} ${prefix}opentime 🅖
-│${setv} ${prefix}closetime 🅖
-│${setv} ${prefix}resetlink 🅖
-│${setv} ${prefix}getbio 🅖
-│${setv} ${prefix}vote 🅖
-│${setv} ${prefix}upvote 🅖
-│${setv} ${prefix}downvote 🅖
-│${setv} ${prefix}checkvote 🅖
-│${setv} ${prefix}delvote 🅖
-│${setv} ${prefix}antivirus 🅖
-│${setv} ${prefix}antibadword 🅖
-│${setv} ${prefix}nsfw 🅖
-│${setv} ${prefix}react 🅖
-│${setv} ${prefix}getjoinrequest 🅖
-╰─┬────❍
-╭─┴❍「 *🔍 Search* 」❍
-│${setv} ${prefix}google 🅕
-│${setv} ${prefix}wikipedia 🅕
-│${setv} ${prefix}ytsearch 🅕
-│${setv} ${prefix}apksearch 🅕
-│${setv} ${prefix}stickersearch 🅕
-│${setv} ${prefix}imdb 🅕
-│${setv} ${prefix}wanumber 🅕
-│${setv} ${prefix}friend 🅕
-│${setv} ${prefix}lyrics 🅕
-│${setv} ${prefix}pixiv 🅕
-╰─┬────❍
-╭─┴❍「 *📥 Download* 」❍
-│${setv} ${prefix}itunes 🅕
-│${setv} ${prefix}play 🅕
-│${setv} ${prefix}play2 🅕
-│${setv} ${prefix}ytplay - termux 🅕
-│${setv} ${prefix}ytmp3 - termux 🅕
-│${setv} ${prefix}ytmp4 - termux 🅕
-│${setv} ${prefix}yta 🅕
-│${setv} ${prefix}ytv 🅕
-│${setv} ${prefix}yta2 🅕
-│${setv} ${prefix}ytv2 🅕
-│${setv} ${prefix}image 🅕
-│${setv} ${prefix}gimage 🅕
-│${setv} ${prefix}live-wallpaper 🅕
-│${setv} ${prefix}tiktok 🅕
-│${setv} ${prefix}tiktokaudio 🅕
-│${setv} ${prefix}tiktokvideo 🅕
-│${setv} ${prefix}likee 🅕
-│${setv} ${prefix}capcut 🅕
-│${setv} ${prefix}instagram 🅕
-│${setv} ${prefix}igimg 🅕
-│${setv} ${prefix}facebook 🅕
-│${setv} ${prefix}twitter 🅕
-│${setv} ${prefix}apk 🅕
-│${setv} ${prefix}bilibili 🅕
-│${setv} ${prefix}dailymotion 🅕
-│${setv} ${prefix}mega 🅕
-│${setv} ${prefix}mediafire 🅕
-│${setv} ${prefix}searchsoundcloud 🅕
-│${setv} ${prefix}soundcloud 🅕
-│${setv} ${prefix}google 🅕
-│${setv} ${prefix}gimage 🅕
-│${setv} ${prefix}weather 🅕
-│${setv} ${prefix} 🅟
-│${setv} ${prefix}gitclone 🅕
-│${setv} ${prefix}happymod 🅕
-│${setv} ${prefix}gdrive 🅕
-│${setv} ${prefix}pinterest 🅕
-│${setv} ${prefix}pindl 🅕
-│${setv} ${prefix}ringtone 🅕
-│${setv} ${prefix}autodownload 🅞
-╰─┬────❍
-╭─┴❍「 *🔨 Tool Menu* 」❍
-│${setv} ${prefix}obfuscate 🅕
-│${setv} ${prefix}styletext 🅕
-│${setv} ${prefix}fliptext 🅕
-│${setv} ${prefix}tts 🅕
-│${setv} ${prefix}say 🅕
-│${setv} ${prefix}togif 🅕
-│${setv} ${prefix}toqr 🅕
-│${setv} ${prefix}bass 🅕
-│${setv} ${prefix}blown 🅕
-│${setv} ${prefix}deep 🅕
-│${setv} ${prefix}earrape 🅕
-│${setv} ${prefix}fast 🅕
-│${setv} ${prefix}fat 🅕
-│${setv} ${prefix}nightcore 🅕
-│${setv} ${prefix}reverse 🅕
-│${setv} ${prefix}robot 🅕
-│${setv} ${prefix}slow 🅕
-│${setv} ${prefix}smooth 🅕
-│${setv} ${prefix}squirrel 🅕
-│${setv} ${prefix}tinyurl 🅕
-│${setv} ${prefix}tovn 🅕
-│${setv} ${prefix}t 🅕
-│${setv} ${prefix}toaudio 🅕
-│${setv} ${prefix}tomp3 🅕
-│${setv} ${prefix}tomp4🅕
-│${setv} ${prefix}toimg 🅕
-│${setv} ${prefix}toonce 🅕
-│${setv} ${prefix}toptv 🅕
-│${setv} ${prefix}sticker 🅕
-│${setv} ${prefix}smeme 🅕
-│${setv} ${prefix}smeta 🅕
-│${setv} ${prefix}take 🅟
-│${setv} ${prefix}emojimix 🅕
-│${setv} ${prefix}volaudio 🅕
-│${setv} ${prefix}volvideo 🅕
-│${setv} ${prefix}ebinary 🅕
-│${setv} ${prefix}dbinary 🅕
-│${setv} ${prefix}ssweb 🅕
-│${setv} ${prefix}quoted 🅕
-│${setv} ${prefix}translate 🅕
-│${setv} ${prefix}get 🅕
-│${setv} ${prefix}tourl 🅕
-│${setv} ${prefix}write 🅕
-╰─┬────❍
-╭─┴❍「 *📃 List Menu* 」❍
-│${setv} ${prefix}listprem 🅕
-│${setv} ${prefix}listowner 🅕
-│${setv} ${prefix}liststicker 🅕
-│${setv} ${prefix}listimage 🅕
-│${setv} ${prefix}listvideo 🅕
-│${setv} ${prefix}listvn 🅕
-│${setv} ${prefix}listapk 🅕
-│${setv} ${prefix}listzip 🅕
-│${setv} ${prefix}listpdf 🅕
-│${setv} ${prefix}listbadword 🅕
-│${setv} ${prefix}listpc 🅕
-│${setv} ${prefix}listgc 🅕
-╰─┬────❍
-╭─┴❍「 *🖼️ Random Photo* 」❍
-│${setv} ${prefix}aesthetic 🅕
-│${setv} ${prefix}coffee 🅕
-│${setv} ${prefix}wikimedia 🅕
-│${setv} ${prefix}wallpaper 🅕
-│${setv} ${prefix}art 🅕
-│${setv} ${prefix}bts 🅕
-│${setv} ${prefix}dogwoof 🅕
-│${setv} ${prefix}catmeow 🅕
-│${setv} ${prefix}lizardpic 🅕
-│${setv} ${prefix}goosebird 🅕
-│${setv} ${prefix}8ballpool 🅕
-│${setv} ${prefix}cosplay 🅕
-│${setv} ${prefix}hacker 🅕
-│${setv} ${prefix}cyber 🅕
-│${setv} ${prefix}gamewallpaper 🅕
-│${setv} ${prefix}islamic 🅕
-│${setv} ${prefix}jennie 🅕
-│${setv} ${prefix}jiso 🅕
-│${setv} ${prefix}satanic 🅕
-│${setv} ${prefix}justina 🅕
-│${setv} ${prefix}cartoon 🅕
-│${setv} ${prefix}pentol 🅕
-│${setv} ${prefix}cat 🅕
-│${setv} ${prefix}kpop 🅕
-│${setv} ${prefix}exo 🅕
-│${setv} ${prefix}lisa 🅕
-│${setv} ${prefix}space 🅕
-│${setv} ${prefix}car 🅕
-│${setv} ${prefix}technology 🅕
-│${setv} ${prefix}bike 🅕
-│${setv} ${prefix}shortquote 🅕
-│${setv} ${prefix}antiwork 🅕
-│${setv} ${prefix}hacking 🅕
-│${setv} ${prefix}boneka 🅕
-│${setv} ${prefix}rose 🅕
-│${setv} ${prefix}ryujin 🅕
-│${setv} ${prefix}ulzzangboy 🅕
-│${setv} ${prefix}ulzzanggirl 🅕
-│${setv} ${prefix}wallml 🅕
-│${setv} ${prefix}wallphone 🅕
-│${setv} ${prefix}mountain 🅕
-│${setv} ${prefix}goose 🅕
-│${setv} ${prefix}profilepic 🅕
-│${setv} ${prefix}couplepp 🅕
-│${setv} ${prefix}programming 🅕
-│${setv} ${prefix}pubg 🅕
-│${setv} ${prefix}blackpink 🅕
-│${setv} ${prefix}randomboy 🅕  
-│${setv} ${prefix}randomgirl 🅕
-│${setv} ${prefix}hijab 🅕  
-│${setv} ${prefix}chinese 🅕
-│${setv} ${prefix}indo 🅕
-│${setv} ${prefix}japanese 🅕
-│${setv} ${prefix}korean 🅕
-│${setv} ${prefix}malay 🅕
-│${setv} ${prefix}thai 🅕
-│${setv} ${prefix}vietnamese 🅕
-╰─┬────❍
-╭─┴❍「 *🎥 Random Video* 」❍
-│${setv} ${prefix}tiktokgirl 🅕
-│${setv} ${prefix}tiktoknukthy 🅕
-│${setv} ${prefix}tiktokkayes 🅕
-│${setv} ${prefix}tiktokpanrika 🅕
-│${setv} ${prefix}tiktoknotnot 🅕
-│${setv} ${prefix}tiktokghea 🅕
-│${setv} ${prefix}tiktoksantuy 🅕
-│${setv} ${prefix}tiktokbocil 🅕
-╰─┬────❍
-╭─┴❍「 *🔍 Stalker* 」❍
-│${setv} ${prefix}tiktokstalk 🅕
-│${setv} ${prefix}mlstalk 🅕
-│${setv} ${prefix}npmstalk 🅕
-│${setv} ${prefix}ghstalk 🅕
-│${setv} ${prefix}telestalk 🅕
-│${setv} ${prefix}wachannelstalk 🅕
-╰─┬────❍
-╭─┴❍「 *🤖 OpenAI* 」❍
-│${setv} ${prefix}🅕
-│${setv} ${prefix}travel-assistant 🅕
-│${setv} ${prefix}realistic 🅕
-│${setv} ${prefix}mangaimg 🅕
-│${setv} ${prefix}animeimg 🅕
-│${setv} ${prefix}lexica 🅕
-│${setv} ${prefix}chechkgpt 🅕
-│${setv} ${prefix}3dmodel 🅕
-│${setv} ${prefix}photoleap 🅕
-│${setv} ${prefix}chatgpt 🅕
-│${setv} ${prefix}darky 🅕
-│${setv} ${prefix}bing 🅕
-│${setv} ${prefix}mathsai 🅕
-│${setv} ${prefix}openai 🅕
-│${setv} ${prefix}dalle 🅕
-│${setv} ${prefix}stablediffusion 🅕
-│${setv} ${prefix}ai 🅕
-│${setv} ${prefix}remini 🅕
-╰─┬────❍
-╭─┴❍「 *🎮 Game* 」❍
-│${setv} ${prefix}truth 🅕
-│${setv} ${prefix}dare 🅕
-│${setv} ${prefix}suit 🅕
-│${setv} ${prefix}tictactoe 🅕
-│${setv} ${prefix}math 🅕
-│${setv} ${prefix}playbomb 🅕
-│${setv} ${prefix}casino 🅕
-│${setv} ${prefix}rob 🅕
-│${setv} ${prefix}slot 🅕
-│${setv} ${prefix}dice 🅕 
-│${setv} ${prefix}profile 🅕
-│${setv} ${prefix}claim 🅕
-│${setv} ${prefix}tmoney 🅕
-│${setv} ${prefix}tflimit 🅕
-╰─┬────❍
-╭─┴❍「 *🎭 Fun* 」❍
-│${setv} ${prefix}define 🅕
-│${setv} ${prefix}readmore 🅕
-│${setv} ${prefix}yomamajoke 🅕
-│${setv} ${prefix}fact 🅕
-│${setv} ${prefix}couple 🅕
-│${setv} ${prefix}soulmate 🅕
-│${setv} ${prefix}stupidcheck 🅕
-│${setv} ${prefix}handsomecheck 🅕
-│${setv} ${prefix}uncleancheck 🅕
-│${setv} ${prefix}hotcheck 🅕
-│${setv} ${prefix}smartcheck 🅕
-│${setv} ${prefix}greatcheck 🅕
-│${setv} ${prefix}evilcheck 🅕
-│${setv} ${prefix}dogcheck 🅕
-│${setv} ${prefix}coolcheck 🅕
-│${setv} ${prefix}waifucheck 🅕
-│${setv} ${prefix}awesomecheck 🅕
-│${setv} ${prefix}gaycheck 🅕
-│${setv} ${prefix}cutecheck 🅕
-│${setv} ${prefix}lesbiancheck 🅕
-│${setv} ${prefix}hornycheck 🅕
-│${setv} ${prefix}prettycheck 🅕
-│${setv} ${prefix}lovelycheck 🅕
-│${setv} ${prefix}uglycheck 🅕
-│${setv} ${prefix}pick 🅕
-│${setv} ${prefix}pickupline 🅕
-│${setv} ${prefix}quotes 🅕
-│${setv} ${prefix}can 🅕
-│${setv} ${prefix}is 🅕
-│${setv} ${prefix}when 🅕
-│${setv} ${prefix}where 🅕
-│${setv} ${prefix}what 🅕
-│${setv} ${prefix}how 🅕
-│${setv} ${prefix}rate 🅕
-│${setv} ${prefix}cry 🅕
-│${setv} ${prefix}kill 🅕
-│${setv} ${prefix}hug 🅕
-│${setv} ${prefix}pat 🅕
-│${setv} ${prefix}lick 🅕 
-│${setv} ${prefix}kiss 🅕
-│${setv} ${prefix}bite 🅕
-│${setv} ${prefix}yeet 🅕
-│${setv} ${prefix}bully 🅕
-│${setv} ${prefix}bonk 🅕
-│${setv} ${prefix}wink 🅕
-│${setv} ${prefix}poke 🅕
-│${setv} ${prefix}nom 🅕
-│${setv} ${prefix}slap 🅕
-│${setv} ${prefix}smile 🅕 
-│${setv} ${prefix}wave 🅕
-│${setv} ${prefix}awoo 🅕
-│${setv} ${prefix}blush 🅕
-│${setv} ${prefix}smug 🅕
-│${setv} ${prefix}glomp 🅕 
-│${setv} ${prefix}happy 🅕
-│${setv} ${prefix}dance 🅕
-│${setv} ${prefix}cringe 🅕
-│${setv} ${prefix}cuddle 🅕
-│${setv} ${prefix}highfive 🅕 
-│${setv} ${prefix}handhold 🅕
-│${setv} ${prefix}spank 🅕
-│${setv} ${prefix}tickle 🅕
-│${setv} ${prefix}feed 🅕
-│${setv} ${prefix}checkme 🅕
-│${setv} ${prefix}sound1 - sound161 🅕
-╰─┬────❍
-╭─┴❍「 *🖌️ Sticker* 」❍
-│${setv} ${prefix}goose 🅕
-│${setv} ${prefix}woof 🅕
-│${setv} ${prefix}8ball 🅕
-│${setv} ${prefix}lizard 🅕
-│${setv} ${prefix}meow 🅕
-│${setv} ${prefix}gura 🅕
-│${setv} ${prefix}telestick 🅕
-╰─┬────❍
-╭─┴❍「 *🎌 Anime* 」❍
-│${setv} ${prefix}searchanime 🅕
-│${setv} ${prefix}animeinfo  🅕
-│${setv} ${prefix}animeid 🅕
-│${setv} ${prefix}animedl 🅕
-│${setv} ${prefix}searchmanga 🅕
-│${setv} ${prefix}amv 🅕
-│${setv} ${prefix}mangainfo 🅕
-│${setv} ${prefix}searchchapter 🅕
-│${setv} ${prefix}mangachapter 🅕
-│${setv} ${prefix}mangachapter2 🅕
-│${setv} ${prefix}randommanga 🅕
-│${setv} ${prefix}stickhandhold 🅕
-│${setv} ${prefix}stickshinobu 🅕
-│${setv} ${prefix}stickcuddle 🅕
-│${setv} ${prefix}stickhighfive 🅕
-│${setv} ${prefix}stickdance 🅕
-│${setv} ${prefix}stickcringe 🅕
-│${setv} ${prefix}stickhappy 🅕
-│${setv} ${prefix}stickglomp 🅕
-│${setv} ${prefix}sticksmug 🅕
-│${setv} ${prefix}stickblush 🅕
-│${setv} ${prefix}stickawoo 🅕
-│${setv} ${prefix}stickwave 🅕
-│${setv} ${prefix}sticksmile 🅕
-│${setv} ${prefix}stickslap 🅕
-│${setv} ${prefix}stickpoke 🅕
-│${setv} ${prefix}stickwink 🅕
-│${setv} ${prefix}stickbonk 🅕
-│${setv} ${prefix}stickbully 🅕
-│${setv} ${prefix}stickyeet 🅕
-│${setv} ${prefix}stickbike 🅕
-│${setv} ${prefix}stickkiss 🅕
-│${setv} ${prefix}sticklick 🅕
-│${setv} ${prefix}stickpat 🅕
-│${setv} ${prefix}stickhug 🅕
-│${setv} ${prefix}stickkill 🅕
-│${setv} ${prefix}stickcry 🅕
-│${setv} ${prefix}stickspank 🅕
-│${setv} ${prefix}sticktickle 🅕
-│${setv} ${prefix}traceanime 🅕
-│${setv} ${prefix}akira 🅕
-│${setv} ${prefix}akiyama 🅕
-│${setv} ${prefix}ana 🅕
-│${setv} ${prefix}asuna 🅕
-│${setv} ${prefix}ayuzawa 🅕
-│${setv} ${prefix}boruto 🅕
-│${setv} ${prefix}chiho 🅕
-│${setv} ${prefix}chitoge 🅕
-│${setv} ${prefix}cosplayloli 🅕
-│${setv} ${prefix}cosplaysagiri 🅕
-│${setv} ${prefix}deidara 🅕
-│${setv} ${prefix}doraemon 🅕
-│${setv} ${prefix}elaina 🅕
-│${setv} ${prefix}emilia 🅕
-│${setv} ${prefix}erza 🅕
-│${setv} ${prefix}gremory 🅕
-│${setv} ${prefix}hestia 🅕
-│${setv} ${prefix}husbu 🅕
-│${setv} ${prefix}inori 🅕
-│${setv} ${prefix}isuzu 🅕
-│${setv} ${prefix}itachi 🅕
-│${setv} ${prefix}itori 🅕
-│${setv} ${prefix}kaga 🅕
-│${setv} ${prefix}kagura 🅕
-│${setv} ${prefix}kakasih 🅕
-│${setv} ${prefix}kaori 🅕
-│${setv} ${prefix}keneki 🅕
-│${setv} ${prefix}kotori 🅕
-│${setv} ${prefix}kurumi 🅕
-│${setv} ${prefix}loli 🅕
-│${setv} ${prefix}loli2 🅕
-│${setv} ${prefix}madara 🅕
-│${setv} ${prefix}megumin 🅕
-│${setv} ${prefix}mikasa 🅕
-│${setv} ${prefix}mikey 🅕
-│${setv} ${prefix}miku 🅕
-│${setv} ${prefix}minato 🅕
-│${setv} ${prefix}naruto 🅕
-│${setv} ${prefix}neko 🅕
-│${setv} ${prefix}nekonime 🅕
-│${setv} ${prefix}nezuko 🅕
-│${setv} ${prefix}onepiece 🅕
-│${setv} ${prefix}pokemon 🅕
-│${setv} ${prefix}randomnime 🅕
-│${setv} ${prefix}randomnime2 🅕
-│${setv} ${prefix}rize 🅕
-│${setv} ${prefix}sagiri 🅕
-│${setv} ${prefix}sakura 🅕
-│${setv} ${prefix}sasuke 🅕
-│${setv} ${prefix}shina 🅕
-│${setv} ${prefix}shinka 🅕
-│${setv} ${prefix}shinomiya 🅕
-│${setv} ${prefix}shizuka 🅕
-│${setv} ${prefix}shota 🅕
-│${setv} ${prefix}tejina 🅕
-│${setv} ${prefix}toukachan 🅕
-│${setv} ${prefix}tsunade 🅕
-│${setv} ${prefix}waifu 🅕
-│${setv} ${prefix}waifu2 🅕
-│${setv} ${prefix}animewall 🅕
-│${setv} ${prefix}yotsuba 🅕
-│${setv} ${prefix}yuki 🅕
-│${setv} ${prefix}yulibocil 🅕
-│${setv} ${prefix}yumeko 🅕
-│${setv} ${prefix}8ball 🅕
-│${setv} ${prefix}animeawoo 🅕
-│${setv} ${prefix}animemegumin 🅕
-│${setv} ${prefix}animeshinobu 🅕
-│${setv} ${prefix}animehandhold 🅕
-│${setv} ${prefix}animehighfive 🅕
-│${setv} ${prefix}animecringe 🅕
-│${setv} ${prefix}animedance 🅕
-│${setv} ${prefix}animehappy 🅕
-│${setv} ${prefix}animeglomp 🅕
-│${setv} ${prefix}animeblush 🅕
-│${setv} ${prefix}animesmug 🅕
-│${setv} ${prefix}animewave 🅕
-│${setv} ${prefix}animesmille 🅕
-│${setv} ${prefix}animepoke 🅕
-│${setv} ${prefix}animewink 🅕
-│${setv} ${prefix}animebonk 🅕
-│${setv} ${prefix}animebully 🅕
-│${setv} ${prefix}animeyeet 🅕
-│${setv} ${prefix}animebite 🅕
-│${setv} ${prefix}animelick 🅕
-│${setv} ${prefix}animekill 🅕
-│${setv} ${prefix}animecry 🅕
-│${setv} ${prefix}animewlp 🅕
-│${setv} ${prefix}animekiss 🅕
-│${setv} ${prefix}animehug 🅕
-│${setv} ${prefix}animeneko 🅕
-│${setv} ${prefix}animepat 🅕
-│${setv} ${prefix}animeslap 🅕
-│${setv} ${prefix}animecuddle 🅕
-│${setv} ${prefix}animewaifu 🅕
-│${setv} ${prefix}animenom 🅕
-│${setv} ${prefix}animefoxgirl 🅕
-│${setv} ${prefix}animegecg 🅕
-│${setv} ${prefix}animetickle 🅕
-│${setv} ${prefix}animefeed 🅕
-│${setv} ${prefix}animeavatar 🅕
-│${setv} ${prefix}anime 🅕
-│${setv} ${prefix}avatar 🅕
-│${setv} ${prefix}shinobu 🅕
-│${setv} ${prefix}fox_girl 🅕
-│${setv} ${prefix}gecg 🅕 
-╰─┬────❍
-╭─┴❍「 *Anime NSFW* 」❍
-│ *_Sorry USERS_*
-│ > NO NSFW MENU AVAILABLE
-╰─┬────❍
-╭─┴❍「 *💾 Database* 」❍
-│${setv} ${prefix}setcmd 🅞
-│${setv} ${prefix}delcmd 🅞
-│${setv} ${prefix}listcmd 🅕
-│${setv} ${prefix}lockcmd 🅞
-│${setv} ${prefix}addmsg 🅞
-│${setv} ${prefix}delmsg 🅞
-│${setv} ${prefix}getmsg 🅕
-│${setv} ${prefix}listmsg 🅕
-╰─┬────❍
-╭─┴❍「 *🛍️ Store* 」❍
-│${setv} ${prefix}list 🅕
-│${setv} ${prefix}store 🅕
-│${setv} ${prefix}shop 🅕
-│${setv} ${prefix}addlist 🅞
-│${setv} ${prefix}dellist 🅞
-╰─┬────❍
-╭─┴❍「 *🛐 Religon* 」❍
-│${setv} ${prefix}bible 🅕
-│${setv} ${prefix}quran 🅕
-│${setv} ${prefix}gita 🅕
-│${setv} ${prefix}namazchk 🅕
-│${setv} ${prefix}prophetname 🅕
-│${setv} ${prefix}prayertime 🅕
-│${setv} ${prefix}sahihbukhari 🅕
-│${setv} ${prefix}jamiattirmidhi 🅕
-│${setv} ${prefix}sunanannasai 🅕
-│${setv} ${prefix}sunanibnmajah 🅕
-│${setv} ${prefix}sunanabudawud 🅕
-│${setv} ${prefix}kisahnabi 🅕
-│${setv} ${prefix}asmaulhusna 🅕
-│${setv} ${prefix}duas 🅕
-│${setv} ${prefix}namaz 🅕
-│${setv} ${prefix}masnoonduas 🅕
-│${setv} ${prefix}ayatalkursi 🅕
-│${setv} ${prefix}niyatnamaz 🅕
-│${setv} ${prefix}quotesislami 🅕
-│${setv} ${prefix}assalamualaikum 🅕
-╰─┬────❍
-╭─┴❍「 *⚙️ Other* 」❍
-│${setv} ${prefix}nsfwcheck <text> 🅕
-│${setv} ${prefix}moderate <text> 🅕
-│${setv} ${prefix}textcheck <text> 🅕
-│${setv} ${prefix}megaupinfo <megaup.net URL> 🅕
-│${setv} ${prefix}megainfo <megaup.net URL> 🅕
-│${setv} ${prefix}update 🅕
-│${setv} ${prefix}cricket 🅕
-│${setv} ${prefix}score 🅕
-│${setv} ${prefix}ping 🅕
-│${setv} ${prefix}menu 🅕
-│${setv} ${prefix}myip 🅕
-│${setv} ${prefix}repo 🅕
-│${setv} ${prefix}reportbug 🅕
-│${setv} ${prefix}idgroup 🅕
-│${setv} ${prefix}owner 🅕
-│${setv} ${prefix}rentbot 🅕
-│${setv} ${prefix}donate 🅕
-│${setv} ${prefix}runtime 🅕
-│${setv} ${prefix}confess 🅕
-│${setv} ${prefix}react 🅕
-│${setv} ${prefix}q 🅕
-│${setv} ${prefix}inspect 🅕
-│${setv} ${prefix}tagme 🅕
-│${setv} ${prefix}nowa 🅕
-│${setv} ${prefix}truecaller 🅕
-╰──────❍`
-if (typemenu === 'v1') {
-  XliconBotInc.sendMessage(m.chat, {
-      image: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
-      caption: xmenu_oh
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v2') {
-  XliconBotInc.sendMessage(m.chat, {
-      text: xmenu_oh,
-      contextInfo: {
-          externalAdReply: {
-              showAdAttribution: true,
-              title: botname,
-              body: ownername,
-              thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
-              sourceUrl: wagc,
-              mediaType: 1,
-              renderLargerThumbnail: true
-          }
-      }
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v3') {
-  XliconBotInc.sendMessage(m.chat, {
-      video: fs.readFileSync('./XliconMedia/theme/Xlicon-Video.mp4'),
-      caption: xmenu_oh
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v4') {
-  XliconBotInc.sendMessage(m.chat, {
-      video: fs.readFileSync('./XliconMedia/theme/Xlicon-Video.mp4'),
-      caption: xmenu_oh,
-      gifPlayback: true
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v5') {
-  XliconBotInc.relayMessage(m.chat, {
-      requestPaymentMessage: {
-          currencyCodeIso4217: 'USD',
-          amount1000: '9999999900',
-          requestFrom: m.sender,
-          noteMessage: {
-              extendedTextMessage: {
-                  text: xmenu_oh,
-                  contextInfo: {
-                      externalAdReply: {
-                          showAdAttribution: true
-                      }
-                  }
-              }
-          }
-      }
-  }, { quoted: m })
-} else if (typemenu === 'v6') {
-  XliconBotInc.sendMessage(m.chat, {
-      video: fs.readFileSync('./XliconMedia/theme/Xlicon-Video.mp4'),
-      gifPlayback: true,
-      caption: xmenu_oh,
-      contextInfo: {
-          externalAdReply: {
-              title: botname,
-              body: ownername,
-              thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
-              sourceUrl: ``,
-              mediaType: 1,
-              renderLargerThumbnail: true
-          }
-      }
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v7') {
-  XliconBotInc.sendMessage(m.chat, {
-      video: fs.readFileSync('./XliconMedia/theme/Xlicon-Video.mp4'),
-      caption: xmenu_oh,
-      gifPlayback: true,
-      contextInfo: {
-          forwardingScore: 999,
-          isForwarded: true,
-          mentionedJid: [sender],
-          forwardedNewsletterMessageInfo: {
-              newsletterName: ownername,
-              newsletterJid: "120363232303807350@newsletter",
-          },
-          externalAdReply: {
-              showAdAttribution: true,
-              title: ownername,
-              body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
-              sourceUrl: websitex,
-              mediaType: 1,
-              renderLargerThumbnail: true
-          }
-      }
-  }, {
-      quoted: m
-  })
-}
+  return replygcxlicon(`
+╭─「 ${global.botname} · ${global.botversion} 」
+┃  📥 𝘿𝙊𝙒𝙉𝙇𝙊𝘼𝘿 𝙕𝙊𝙉𝙀 : ${prefix}ytmp3 · ${prefix}ytmp4 · ${prefix}tiktok · ${prefix}instagram · ${prefix}megaupinfo
+┃  🎧 𝙈𝙐𝙎𝙄𝘾 𝙐𝙉𝙄𝙑𝙀𝙍𝙎𝙀 : ${prefix}play · ${prefix}song · ${prefix}lyricsapi
+┃  🤖 𝘼𝙄 𝙄𝙉𝙏𝙀𝙇𝙇𝙄𝙂𝙀𝙉𝘾𝙀 : ${prefix}epai · ${prefix}ai · ${prefix}gpt
+┃  🔎 𝙎𝙀𝘼𝙍𝘾𝙃 𝙀𝙉𝙂𝙄𝙉𝙀 : ${prefix}epytsearch · ${prefix}githubinfo · ${prefix}define
+┃  🖼️ 𝙄𝙈𝘼𝙂𝙀 𝙇𝘼𝘽 : ${prefix}sticker · ${prefix}remini · ${prefix}lexica
+┃  👥 𝙂𝙍𝙊𝙐𝙋 𝘾𝙊𝙉𝙏𝙍𝙊𝙇 : ${prefix}group · ${prefix}tagall · ${prefix}antilink
+┃  🛠️ 𝙎𝙔𝙎𝙏𝙀𝙈 𝙏𝙊𝙊𝙇𝙎 : ${prefix}eliteapimenu · ${prefix}nsfwcheck · ${prefix}textcheck · ${prefix}readmore
+┃  👑 𝙊𝙒𝙉𝙀𝙍 𝘾𝙊𝙉𝙎𝙊𝙇𝙀 : ${prefix}owner
+╰━━━━━━━━━━━━━━━━━━╯`);
 }
 break
-
-case 'ownermenu': {
-let xmenu_oh = `
-╭───❍「 *🤖 GREETING* 」
-│ ✨ *Hi!* 👋
-│ 🏷️ *Name* : ${m.pushName || 'No Name'}
-│ 🎉 *${xliconytimewisher}* 😄
-╰─┬───────❍ ${readmore}
-╭─┴──❍「 *🅞 GUIDE* 」❍
-│ 👑 *For Owner* = 🅞
-│ 💸 *For Free User* = 🅕
-│ 🌟 *For Premium User* = 🅟
-╰──┬──────❍
-╭──┴─❍「 *👑 OWNER MENU* 」❍
-│${setv} ${prefix}delsession 🅞
-│${setv} ${prefix}update-repo 🅞
-│ ${setv} ${prefix}addbadword 🅞
-│ ${setv} ${prefix}delbadword 🅞
-│ ${setv} ${prefix}autoread 🅞
-│ ${setv} ${prefix}autobio 🅞
-│ ${setv} ${prefix}autotype 🅞
-│ ${setv} ${prefix}unavailable 🅞
-│ ${setv} ${prefix}autorecord 🅞
-│ ${setv} ${prefix}autorecordtype 🅞
-│ ${setv} ${prefix}autoswview 🅞
-│ ${setv} ${prefix}setautoblock 🅞
-│ ${setv} ${prefix}setantiforeign 🅞
-│ ${setv} ${prefix}autoblock 🅞
-│ ${setv} ${prefix}onlygc 🅞
-│ ${setv} ${prefix}onlypc 🅞
-│ ${setv} ${prefix}onlyindia 🅞
-│ ${setv} ${prefix}onlyindo 🅞
-│ ${setv} ${prefix}anticall 🅞
-│ ${setv} ${prefix}self 🅞
-│ ${setv} ${prefix}public 🅞
-│ ${setv} ${prefix}join 🅞
-│ ${setv} ${prefix}poll 🅞
-│ ${setv} ${prefix}spam 🅞
-│ ${setv} ${prefix}bc 🅞
-│ ${setv} ${prefix}bcgroup 🅞
-│ ${setv} ${prefix}setmenu 🅞
-│ ${setv} ${prefix}setimgmenu 🅞
-│ ${setv} ${prefix}setvidmenu 🅞
-│ ${setv} ${prefix}setgifmenu 🅞
-│ ${setv} ${prefix}setreply 🅞
-│ ${setv} ${prefix}resethit 🅞
-│ ${setv} ${prefix}resetuser 🅞
-│ ${setv} ${prefix}creategc 🅞
-│ ${setv} ${prefix}setexif 🅞
-│ ${setv} ${prefix}getexif 🅞
-│ ${setv} ${prefix}getautoblocknumber 🅞
-│ ${setv} ${prefix}getantiforeignnumber 🅞
-│ ${setv} ${prefix}userjid 🅞
-│ ${setv} ${prefix}setbotbio 🅞
-│ ${setv} ${prefix}delppbot 🅞
-│ ${setv} ${prefix}shutdown 🅞
-│ ${setv} ${prefix}setppbot 🅞
-│ ${setv} ${prefix}addprem 🅞
-│ ${setv} ${prefix}delprem 🅞
-│ ${setv} ${prefix}addowner 🅞
-│ ${setv} ${prefix}delowner 🅞
-│ ${setv} ${prefix}addvn 🅞
-│ ${setv} ${prefix}addapk 🅞
-│ ${setv} ${prefix}addzip 🅞
-│ ${setv} ${prefix}addpdf 🅞
-│ ${setv} ${prefix}delapk 🅞
-│ ${setv} ${prefix}delzip 🅞
-│ ${setv} ${prefix}delpdf 🅞
-│ ${setv} ${prefix}delvn 🅞
-│ ${setv} ${prefix}addsticker 🅞
-│ ${setv} ${prefix}delsticker 🅞
-│ ${setv} ${prefix}addimage 🅞
-│ ${setv} ${prefix}delimage 🅞
-│ ${setv} ${prefix}addvideo 🅞
-│ ${setv} ${prefix}delvideo 🅞
-│ ${setv} ${prefix}upswtext 🅞
-│ ${setv} ${prefix}upswvideo 🅞
-│ ${setv} ${prefix}upswimage 🅞
-│ ${setv} ${prefix}upswaudio 🅞
-│ ${setv} ${prefix}autosticker 🅞
-│ ${setv} ${prefix}block 🅞
-│ ${setv} ${prefix}unblock 🅞
-│ ${setv} ${prefix}leavegc 🅞
-│ ${setv} ${prefix}pushcontact 🅞
-│ ${setv} ${prefix}pushcontactv2 🅞
-│ ${setv} ${prefix}pushcontactv3 🅞
-│ ${setv} ${prefix}jpm 🅞
-│ ${setv} ${prefix}checkmember 🅞
-│ ${setv} ${prefix}post 🅞
-│ ${setv} ${prefix}clearchat 🅞
-│ ${setv} ${prefix}setprefix 🅞
-│ ${setv} $ 🅞
-│ ${setv} > 🅞
-│ ${setv} < 🅞
-╰───────────❍`
-if (typemenu === 'v1') {
-  XliconBotInc.sendMessage(m.chat, {
-      image: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
-      caption: xmenu_oh
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v2') {
-  XliconBotInc.sendMessage(m.chat, {
-      text: xmenu_oh,
-      contextInfo: {
-          externalAdReply: {
-              showAdAttribution: true,
-              title: botname,
-              body: ownername,
-              thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
-              sourceUrl: wagc,
-              mediaType: 1,
-              renderLargerThumbnail: true
-          }
-      }
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v3') {
-  XliconBotInc.sendMessage(m.chat, {
-      video: fs.readFileSync('./XliconMedia/theme/Xlicon-Video.mp4'),
-      caption: xmenu_oh
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v4') {
-  XliconBotInc.sendMessage(m.chat, {
-      video: fs.readFileSync('./XliconMedia/theme/Xlicon-Video.mp4'),
-      caption: xmenu_oh,
-      gifPlayback: true
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v5') {
-  XliconBotInc.relayMessage(m.chat, {
-      requestPaymentMessage: {
-          currencyCodeIso4217: 'USD',
-          amount1000: '9999999900',
-          requestFrom: m.sender,
-          noteMessage: {
-              extendedTextMessage: {
-                  text: xmenu_oh,
-                  contextInfo: {
-                      externalAdReply: {
-                          showAdAttribution: true
-                      }
-                  }
-              }
-          }
-      }
-  }, { quoted: m })
-} else if (typemenu === 'v6') {
-  XliconBotInc.sendMessage(m.chat, {
-      video: fs.readFileSync('./XliconMedia/theme/Xlicon-Video.mp4'),
-      gifPlayback: true,
-      caption: xmenu_oh,
-      contextInfo: {
-          externalAdReply: {
-              title: botname,
-              body: ownername,
-              thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
-              sourceUrl: ``,
-              mediaType: 1,
-              renderLargerThumbnail: true
-          }
-      }
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v7') {
-  XliconBotInc.sendMessage(m.chat, {
-      video: fs.readFileSync('./XliconMedia/theme/Xlicon-Video.mp4'),
-      caption: xmenu_oh,
-      gifPlayback: true,
-      contextInfo: {
-          forwardingScore: 999,
-          isForwarded: true,
-          mentionedJid: [sender],
-          forwardedNewsletterMessageInfo: {
-              newsletterName: ownername,
-              newsletterJid: "120363232303807350@newsletter",
-          },
-          externalAdReply: {
-              showAdAttribution: true,
-              title: ownername,
-              body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
-              sourceUrl: websitex,
-              mediaType: 1,
-              renderLargerThumbnail: true
-          }
-      }
-  }, {
-      quoted: m
-  })
-}
-}
-break
-
-case 'groupmenu': {
-let xmenu_oh = `
-╭──❍「 🤖 GREETING 」❍
-│ ✨ Hi! 👋
-│ 🏷️ Name : ${m.pushName || 'No Name'}
-│ 🎉 ${xliconytimewisher} 😄
-╰─┬────❍ ${readmore}
-╭─┴❍「 🅞 GUIDE 」❍
-│ *👑 For Owner* = 🅞
-│ *💸 For Free User* = 🅕
-│ *🌟 For Premium User* = 🅟
-| *🛡️ For Group* = 🅖 
-╰─┬────❍
-╭─┴❍「 🛡️ GROUP 」❍
-│ ${setv} ${prefix}antibot 🅖
-│ ${setv} ${prefix}antiviewonce 🅖
-│ ${setv} ${prefix}readviewonce 🅖
-│ ${setv} ${prefix}welcome 🅖
-│ ${setv} ${prefix}adminevent 🅖
-│ ${setv} ${prefix}groupevent 🅖
-│ ${setv} ${prefix}antiforeign 🅖
-│ ${setv} ${prefix}antimedia 🅖
-│ ${setv} ${prefix}antiaudio 🅖
-│ ${setv} ${prefix}antivideo 🅖
-│ ${setv} ${prefix}antiimage 🅖
-│ ${setv} ${prefix}antidocument 🅖
-│ ${setv} ${prefix}antilocation 🅖
-│ ${setv} ${prefix}anticontact 🅖
-│ ${setv} ${prefix}antisticker 🅖
-│ ${setv} ${prefix}antipoll 🅖
-│ ${setv} ${prefix}antilink 🅖
-│ ${setv} ${prefix}antipromotion 🅖
-│ ${setv} ${prefix}antivirtex 🅖
-│ ${setv} ${prefix}grouplink 🅖
-│ ${setv} ${prefix}listadmin 🅖
-│ ${setv} ${prefix}invite 🅖
-│ ${setv} ${prefix}ephemeral 🅖
-│ ${setv} ${prefix}delete 🅖
-│ ${setv} ${prefix}setppgroup 🅖
-│ ${setv} ${prefix}delppgroup 🅖
-│ ${setv} ${prefix}setnamegc 🅖
-│ ${setv} ${prefix}setdesc 🅖
-│ ${setv} ${prefix}add 🅖
-│ ${setv} ${prefix}kick 🅖
-│ ${setv} ${prefix}promote 🅖
-│ ${setv} ${prefix}demote 🅖
-│ ${setv} ${prefix}kickall 🅖
-│ ${setv} ${prefix}promoteall 🅖
-│ ${setv} ${prefix}demoteall 🅖
-│ ${setv} ${prefix}getcontact 🅞
-│ ${setv} ${prefix}savecontact 🅞
-│ ${setv} ${prefix}sendcontact 🅞
-│ ${setv} ${prefix}contactag 🅞
-│ ${setv} ${prefix}hidetag 🅖
-│ ${setv} ${prefix}totag 🅖
-│ ${setv} ${prefix}tagall 🅖
-│ ${setv} ${prefix}editinfo 🅖
-│ ${setv} ${prefix}opentime 🅖
-│ ${setv} ${prefix}closetime 🅖
-│ ${setv} ${prefix}resetlink 🅖
-│ ${setv} ${prefix}getbio 🅖
-│ ${setv} ${prefix}vote 🅖
-│ ${setv} ${prefix}upvote 🅖
-│ ${setv} ${prefix}downvote 🅖
-│ ${setv} ${prefix}checkvote 🅖
-│ ${setv} ${prefix}delvote 🅖
-│ ${setv} ${prefix}antivirus 🅖
-│ ${setv} ${prefix}antibadword 🅖
-│ ${setv} ${prefix}nsfw 🅖
-│ ${setv} ${prefix}react 🅖
-│ ${setv} ${prefix}getjoinrequest 🅖
-╰──────❍`
-if (typemenu === 'v1') {
-  XliconBotInc.sendMessage(m.chat, {
-      image: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
-      caption: xmenu_oh
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v2') {
-  XliconBotInc.sendMessage(m.chat, {
-      text: xmenu_oh,
-      contextInfo: {
-          externalAdReply: {
-              showAdAttribution: true,
-              title: botname,
-              body: ownername,
-              thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
-              sourceUrl: wagc,
-              mediaType: 1,
-              renderLargerThumbnail: true
-          }
-      }
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v3') {
-  XliconBotInc.sendMessage(m.chat, {
-      video: fs.readFileSync('./XliconMedia/theme/Xlicon-Video.mp4'),
-      caption: xmenu_oh
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v4') {
-  XliconBotInc.sendMessage(m.chat, {
-      video: fs.readFileSync('./XliconMedia/theme/Xlicon-Video.mp4'),
-      caption: xmenu_oh,
-      gifPlayback: true
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v5') {
-  XliconBotInc.relayMessage(m.chat, {
-      requestPaymentMessage: {
-          currencyCodeIso4217: 'USD',
-          amount1000: '9999999900',
-          requestFrom: m.sender,
-          noteMessage: {
-              extendedTextMessage: {
-                  text: xmenu_oh,
-                  contextInfo: {
-                      externalAdReply: {
-                          showAdAttribution: true
-                      }
-                  }
-              }
-          }
-      }
-  }, { quoted: m })
-} else if (typemenu === 'v6') {
-  XliconBotInc.sendMessage(m.chat, {
-      video: fs.readFileSync('./XliconMedia/theme/Xlicon-Video.mp4'),
-      gifPlayback: true,
-      caption: xmenu_oh,
-      contextInfo: {
-          externalAdReply: {
-              title: botname,
-              body: ownername,
-              thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
-              sourceUrl: ``,
-              mediaType: 1,
-              renderLargerThumbnail: true
-          }
-      }
-  }, {
-      quoted: m
-  })
-} else if (typemenu === 'v7') {
-  XliconBotInc.sendMessage(m.chat, {
-      video: fs.readFileSync('./XliconMedia/theme/Xlicon-Video.mp4'),
-      caption: xmenu_oh,
-      gifPlayback: true,
-      contextInfo: {
-          forwardingScore: 999,
-          isForwarded: true,
-          mentionedJid: [sender],
-          forwardedNewsletterMessageInfo: {
-              newsletterName: ownername,
-              newsletterJid: "120363232303807350@newsletter",
-          },
-          externalAdReply: {
-              showAdAttribution: true,
-              title: ownername,
-              body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
-              sourceUrl: websitex,
-              mediaType: 1,
-              renderLargerThumbnail: true
-          }
-      }
-  }, {
-      quoted: m
-  })
-}
-}
-break
-
 case 'searchmenu': {
 let xmenu_oh = `
 ╭──❍「 *GREETING* 」❍
@@ -16410,6 +15360,8 @@ let xmenu_oh = `
 │${setv} ${prefix}wanumber 🅕
 │${setv} ${prefix}friend 🅕
 │${setv} ${prefix}lyrics 🅕
+│${setv} ${prefix}epytsearch <query> 🅕
+│${setv} ${prefix}eplyrics <song or artist> 🅕
 │${setv} ${prefix}pixiv 🅕
 ╰──────❍`
 if (typemenu === 'v1') {
@@ -16426,7 +15378,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -16477,7 +15429,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -16504,7 +15456,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -16585,7 +15537,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -16636,7 +15588,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -16663,7 +15615,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -16748,7 +15700,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -16799,7 +15751,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -16826,7 +15778,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -16879,7 +15831,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -16930,7 +15882,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -16957,7 +15909,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -17055,7 +16007,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -17106,7 +16058,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -17133,7 +16085,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -17182,7 +16134,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -17233,7 +16185,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -17260,7 +16212,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -17307,7 +16259,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -17358,7 +16310,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -17385,7 +16337,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -17444,7 +16396,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -17495,7 +16447,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -17522,7 +16474,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -17577,7 +16529,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -17628,7 +16580,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -17655,7 +16607,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -17762,7 +16714,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -17813,7 +16765,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -17840,7 +16792,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -17888,7 +16840,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -17939,7 +16891,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -17966,7 +16918,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -18152,7 +17104,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -18203,7 +17155,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -18230,7 +17182,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -18281,7 +17233,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -18332,7 +17284,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -18359,7 +17311,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -18405,7 +17357,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -18456,7 +17408,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -18483,7 +17435,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -18545,7 +17497,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -18596,7 +17548,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -18623,7 +17575,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
@@ -18671,6 +17623,12 @@ let xmenu_oh = `
 │${setv} ${prefix}tagme 🅕
 │${setv} ${prefix}nowa 🅕
 │${setv} ${prefix}truecaller 🅕
+│${setv} ${prefix}eliteapimenu 🅕
+│${setv} ${prefix}epai <prompt> 🅕
+│${setv} ${prefix}epytsearch <query> 🅕
+│${setv} ${prefix}epcurrency <amount> <from> <to> 🅕
+│${setv} ${prefix}eplyrics <song or artist> 🅕
+│${setv} ${prefix}epgithub <username> 🅕
 ╰──────❍`
 if (typemenu === 'v1') {
   XliconBotInc.sendMessage(m.chat, {
@@ -18686,7 +17644,7 @@ if (typemenu === 'v1') {
           externalAdReply: {
               showAdAttribution: true,
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
               sourceUrl: wagc,
               mediaType: 1,
@@ -18737,7 +17695,7 @@ if (typemenu === 'v1') {
       contextInfo: {
           externalAdReply: {
               title: botname,
-              body: ownername,
+              body: global.footer,
               thumbnailUrl: 'https://i.ibb.co/yhgtCXh/68747470733a2f2f69696c692e696f2f64455433756b582e6d642e706e67.png',
               sourceUrl: ``,
               mediaType: 1,
@@ -18764,7 +17722,7 @@ if (typemenu === 'v1') {
               showAdAttribution: true,
               title: ownername,
               body: botname,
-              thumbnailUrl: "https://i.ibb.co/y0nLDSB/XLICON-IMG.jpg",
+              thumbnailUrl: "https://i.ibb.co/y0nLDSB/EXPLORE-MD-IMG.jpg",
               sourceUrl: websitex,
               mediaType: 1,
               renderLargerThumbnail: true
