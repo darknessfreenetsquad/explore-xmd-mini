@@ -118,7 +118,7 @@ app.get('/api/status', (req, res) => res.json({
 
 app.post('/api/pair', checkPairAuth, rateLimit, async (req, res) => {
   const phone = cleanPhone(req.body?.phone);
-  if (!/^\\d{8,15}$/.test(phone)) {
+  if (!/^\d{8,15}$/.test(phone)) {
     return res.status(400).json({ success: false, message: 'Enter country code and number using digits only. Example: 27821234567' });
   }
   if (state.connected) return res.status(409).json({ success: false, message: 'WhatsApp is already connected.' });
