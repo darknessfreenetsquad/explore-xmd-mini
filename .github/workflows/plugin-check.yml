@@ -1,0 +1,24 @@
+name: Plugin syntax check
+
+on:
+  push:
+    branches:
+      - feature/plugin-button-menu
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  syntax:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check JavaScript syntax
+        run: |
+          node --check src/message.js
+          find plugins -type f -name '*.js' -print0 | xargs -0 -n1 node --check
+      - name: Load plugin registry
+        run: node -e "global.xprefix='.'; global.botname='EXPLORE MD'; global.footer='© REDDRAGON-DFS'; require('./plugins')"
