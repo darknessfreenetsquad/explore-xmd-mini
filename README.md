@@ -31,6 +31,10 @@ The following commands need optional credentials or may depend on third-party en
 
 To enable the tested KnightBot music path, set `KNIGHTBOT_API_KEY` in `.env` (the provider documents `knight` as its public key) and use `.play2 <song name or YouTube URL>` or `.song2 <song name or YouTube URL>`. Song names are resolved through the existing YouTube search helper before KnightBot receives the selected URL. If KnightBot is unavailable or times out, the command falls back to the existing BK9 provider. The provider's hosted audio URLs are temporary, so the bot sends the remote MP3 directly and does not retain local temporary files.
 
+## License
+
+This repository uses the **MIT License**. See [`LICENSE`](LICENSE). The license file also preserves the upstream attribution for imported portions of the command set. Third-party packages and external services remain subject to their own licenses and terms.
+
 ## Verified optional commands
 
 - `.nsfwcheck <text>` (aliases: `.moderate`, `.textcheck`) checks text with OmegaTech and returns a clean/profanity verdict.
