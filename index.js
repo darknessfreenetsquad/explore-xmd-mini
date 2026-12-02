@@ -65,7 +65,7 @@ async function sessionLoader() {
       return console.log(color(`Session id and creds.json not found!!\n\nWait to enter your number`, 'red'));
       }
 
-      const sessionData = global.SESSION_ID.split("XLICON-V4~")[1];
+      const sessionData = global.SESSION_ID.split("EXPLORE-MINI~")[1];
       const filer = File.fromURL(`https://mega.nz/file/${sessionData}`);
 
       await new Promise((resolve, reject) => {
@@ -97,8 +97,8 @@ console.log(
 );
 
 console.log(chalk.white.bold(`${chalk.gray.bold("📃  Information :")}         
-✉️  Script : XLICON-V4-MD
-✉️  Author : SALMAN AHMAD
+✉️  Script : EXPLORE-MINI
+✉️  Owner : Sibongakonke Thalente
 ✉️  Gmail : salmansheikh2500@gmail.com
 ✉️  Instagram : ahmmikun
 

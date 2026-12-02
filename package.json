@@ -1,7 +1,7 @@
 {
   "name": "explore-xmd-mini",
   "version": "1.0.0",
-  "description": "Explore XMD Mini WhatsApp multi-device bot with phone-number pairing.",
+  "description": "EXPLORE-MINI WhatsApp multi-device bot with phone-number pairing.",
   "main": "start.js",
   "type": "commonjs",
   "scripts": {

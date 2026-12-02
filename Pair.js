@@ -1,7 +1,7 @@
 'use strict';
 
 /*
- * EXPLORE XMD MINI | Pairing server + animated dashboard
+ * EXPLORE-MINI | Pairing server + animated dashboard
  * Install: npm install express @whiskeysockets/baileys pino
  * Run: node Pair.js
  * Node.js 20+ recommended. Optional: PORT, SESSION_DIR, PAIR_API_KEY
@@ -72,7 +72,7 @@ async function startWhatsApp() {
       auth: authState,
       logger,
       printQRInTerminal: false,
-      browser: baileys.Browsers ? baileys.Browsers.ubuntu('Chrome') : ['Explore-mini', 'Chrome', '1.0.0'],
+      browser: baileys.Browsers ? baileys.Browsers.ubuntu('Chrome') : ['EXPLORE-MINI', 'Chrome', '1.0.0'],
       markOnlineOnConnect: false,
       syncFullHistory: false
     });
@@ -83,7 +83,7 @@ async function startWhatsApp() {
       if (connection === 'open') {
         updateState({ connected: true, connecting: false, pairing: false, code: '', lastError: '' });
         pairingInProgress = false;
-        console.log('[Explore-mini] WhatsApp connected.');
+        console.log('[EXPLORE-MINI] WhatsApp connected.');
       }
       if (connection === 'close') {
         updateState({ connected: false, connecting: false, pairing: false });
@@ -91,25 +91,25 @@ async function startWhatsApp() {
         const loggedOut = lastDisconnect?.error?.output?.statusCode === baileys.DisconnectReason?.loggedOut;
         if (loggedOut) {
           updateState({ lastError: 'WhatsApp logged out. Remove the session folder and pair again.' });
-          console.error('[Explore-mini] Session logged out.');
+          console.error('[EXPLORE-MINI] Session logged out.');
           return;
         }
         clearTimeout(reconnectTimer);
         reconnectTimer = setTimeout(() => startWhatsApp().catch(err => {
           updateState({ connecting: false, lastError: err.message });
-          console.error('[Explore-mini] Reconnect failed:', err.message);
+          console.error('[EXPLORE-MINI] Reconnect failed:', err.message);
         }), 3000);
       }
     });
     updateState({ connecting: false });
   } catch (err) {
     updateState({ connecting: false, lastError: err.message || 'Unable to start Baileys.' });
-    console.error('[Explore-mini] Startup error:', err);
+    console.error('[EXPLORE-MINI] Startup error:', err);
     throw err;
   }
 }
 
-app.get('/health', (req, res) => res.json({ ok: true, service: 'Explore-mini', connected: state.connected }));
+app.get('/health', (req, res) => res.json({ ok: true, service: 'EXPLORE-MINI', connected: state.connected }));
 app.get('/api/status', (req, res) => res.json({
   connected: state.connected, connecting: state.connecting, pairing: state.pairing,
   phone: state.phone ? state.phone.slice(0, 3) + '••••' + state.phone.slice(-3) : '',
@@ -141,7 +141,7 @@ app.post('/api/pair', checkPairAuth, rateLimit, async (req, res) => {
   } catch (err) {
     pairingInProgress = false;
     updateState({ pairing: false, lastError: err.message || 'Pairing failed.' });
-    console.error('[Explore-mini] Pairing error:', err);
+    console.error('[EXPLORE-MINI] Pairing error:', err);
     return res.status(500).json({ success: false, message: state.lastError });
   }
 });
@@ -149,7 +149,7 @@ app.post('/api/pair', checkPairAuth, rateLimit, async (req, res) => {
 const dashboard = `<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#050b12"><title>EXPLORE XMD MINI | Pairing</title>
+<meta name="theme-color" content="#050b12"><title>EXPLORE-MINI | Pairing</title>
 <style>
 :root{--bg:#050b12;--panel:rgba(10,24,34,.86);--line:rgba(0,245,190,.22);--cyan:#00f5c3;--muted:#8aa6b3;--white:#eafffb}
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#10303b 0%,#07131d 45%,#03070d 100%);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif;overflow-x:hidden}
@@ -176,7 +176,7 @@ button{width:100%;border:0;border-radius:10px;padding:15px;margin-top:13px;backg
 <aside class="panel"><h2>// CONNECTION STATUS</h2>
 <div class="statusrow"><span>WHATSAPP</span><span class="value" id="connection">CHECKING...</span></div><div class="statusrow"><span>PAIRING SERVICE</span><span class="value">READY</span></div><div class="statusrow"><span>ENGINE</span><span class="value">BAILEYS</span></div>
 <h2 style="margin-top:25px">// HOW TO LINK</h2><ol class="steps"><li>Enter your full number above.</li><li>Tap Generate Pairing Code.</li><li>Open WhatsApp on your phone.</li><li>Linked Devices → Link a Device.</li><li>Choose Link with phone number instead.</li><li>Enter the code shown here.</li></ol></aside></section>
-<footer class="foot">EXPLORE XMD MINI · SECURE SESSION INITIALIZATION</footer></main>
+<footer class="foot">EXPLORE-MINI · SECURE SESSION INITIALIZATION</footer></main>
 <script>
 const form=document.getElementById('pairForm'),btn=document.getElementById('pairBtn'),result=document.getElementById('result'),errorBox=document.getElementById('error');
 form.addEventListener('submit',async e=>{e.preventDefault();btn.disabled=true;btn.textContent='REQUESTING CODE...';errorBox.textContent='';result.style.display='none';
@@ -190,13 +190,13 @@ function draw(){ctx.fillStyle='rgba(3,8,14,.075)';ctx.fillRect(0,0,w,h);ctx.fill
 </script></body></html>`;
 
 app.get('/', (req, res) => res.type('html').send(dashboard));
-app.get('/health', (req, res) => res.json({ ok: true, service: 'Explore-mini', connected: state.connected }));
+app.get('/health', (req, res) => res.json({ ok: true, service: 'EXPLORE-MINI', connected: state.connected }));
 app.use((req, res) => res.status(404).json({ success: false, message: 'Route not found.' }));
 
 app.listen(PORT, '0.0.0.0', () => {
-  console.log('[Explore-mini] Dashboard listening on port ' + PORT);
+  console.log('[EXPLORE-MINI] Dashboard listening on port ' + PORT);
   fs.mkdirSync(SESSION_DIR, { recursive: true });
-  startWhatsApp().catch(err => console.error('[Explore-mini] WhatsApp startup issue:', err.message));
+  startWhatsApp().catch(err => console.error('[EXPLORE-MINI] WhatsApp startup issue:', err.message));
 });
 
 function shutdown() {

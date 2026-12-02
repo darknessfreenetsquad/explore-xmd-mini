@@ -2,20 +2,20 @@
 
 const ownerNumber = String(process.env.OWNER_NUMBER || '').replace(/\D/g, '');
 
-global.ytname = process.env.YT_NAME || 'Explore XMD Mini';
+global.ytname = process.env.YT_NAME || 'EXPLORE-MINI';
 global.socialm = process.env.GITHUB_USERNAME || 'GitHub: darknessfreenetsquad';
 global.location = process.env.LOCATION || '';
 global.SESSION_ID = process.env.SESSION_ID || '';
-global.botname = process.env.BOT_NAME || 'Explore XMD Mini';
+global.botname = process.env.BOT_NAME || 'EXPLORE-MINI';
 global.ownernumber = ownerNumber ? [ownerNumber] : [];
 global.ownername = process.env.OWNER_NAME || 'Sibongakonke Thalente';
 global.owner = ownerNumber ? [`${ownerNumber}@s.whatsapp.net`] : [];
 global.websitex = process.env.WEBSITE_URL || 'https://github.com/darknessfreenetsquad/explore-xmd-mini';
 global.wagc = process.env.WHATSAPP_CHANNEL || '';
 global.themeemoji = process.env.THEME_EMOJI || '⛩';
-global.wm = process.env.WATERMARK || 'Explore XMD Mini';
+global.wm = process.env.WATERMARK || 'EXPLORE-MINI';
 global.botscript = process.env.SCRIPT_LINK || 'https://github.com/darknessfreenetsquad/explore-xmd-mini';
-global.packname = process.env.PACK_NAME || 'Explore XMD Mini';
+global.packname = process.env.PACK_NAME || 'EXPLORE-MINI';
 global.author = process.env.AUTHOR_NAME || 'Made by Sibongakonke Thalente';
 global.creator = ownerNumber ? `${ownerNumber}@s.whatsapp.net` : '';
 global.xprefix = process.env.XPREFIX || '.';

@@ -17,11 +17,11 @@
 //                                                                                                      //
 //══════════════════════════════════════════════════════════════════════════════════════════════════════//
 /**
- * XLICON-V4-MD BOT
+ * EXPLORE-MINI BOT
  * 
- * @project_name XLICON-V4-MD
+ * @project_name EXPLORE-MINI
  * @version 4.0
- * @description XLICON-V4, A Multi-functional WhatsApp user bot.
+ * @description EXPLORE-MINI, A Multi-functional WhatsApp user bot.
  * @base DGXeon
  * @re-upload recode copy code give credit ya :)
  * @author salmanytofficial
@@ -2076,7 +2076,7 @@ case 'yomamajoke': {
       await XliconBotInc.sendMessage(m.chat, {
           image: { url: imageUrl },
           caption: `*Yo Mama Joke 😂:*\n\n${yoMamaJoke}`,
-          footer: 'XLICON-V4-MD'
+          footer: 'EXPLORE-MINI'
       });
   } catch (error) {
       console.error('API Fetch Error:', error);
@@ -2393,7 +2393,7 @@ case 'pickupline': {
       await XliconBotInc.sendMessage(m.chat, {
           image: { url: imageUrl },
           caption: pickupLine,
-          footer: 'XLICON-V4-MD'
+          footer: 'EXPLORE-MINI'
       });
   } catch (error) {
       console.error('Error in pickupline command:', error);
@@ -2637,7 +2637,7 @@ case 'checkme': {
 
   const profile = `
 *≡═《𝗖𝗵𝗲𝗰𝗸 𝗽𝗿𝗼𝗳𝗶𝗹𝗲 𝗳𝗼𝗿 @${bet.split('@')[0]}》═≡*
-*🤖 Bot Name: XLICON-V4-MD*
+*🤖 Bot Name: EXPLORE-MINI*
 
 *🧑‍🤝‍🧑 𝗡𝗮𝗺𝗲:* ${m.pushName}
 *⚡ 𝗖𝗵𝗮𝗿𝗮𝗰𝘁𝗲𝗿𝗶𝘀𝘁𝗶𝗰:* ${sipat}
@@ -4663,7 +4663,7 @@ case 'ytmp4': case 'ytvideo': case 'ytplayvideo': {
                    `👎 *Dislikes:* ${dislikes}\n` +
                    `📆 *Uploaded On:* ${hasil.uploadDate}\n\n` +
                    `💻 *SERVER:* KALI LINUX\n` +
-                   `🔻 *DOWNLOADED BY XLICON-V4 🔻*\n\n` +
+                   `🔻 *DOWNLOADED BY EXPLORE-MINI 🔻*\n\n` +
                    `✨ *Enjoy your video!* ✨`
       }, { quoted: m });
   } catch (err) {
@@ -6039,7 +6039,7 @@ case 'truth': {
   await XliconBotInc.sendMessage(m.chat, {
       image: { url: imageUrl },
       caption: truthMessage,
-      footer: 'XLICON-V4-MD',
+      footer: 'EXPLORE-MINI',
       quoted: m
   });
 }
@@ -6112,7 +6112,7 @@ case 'dare': {
   await XliconBotInc.sendMessage(m.chat, {
       image: { url: imageUrl },
       caption: dareMessage,
-      footer: 'XLICON-V4-MD',
+      footer: 'EXPLORE-MINI',
       quoted: m
   });
 }
@@ -8172,7 +8172,7 @@ break;
     }
 
     // Update the paths to writable locations outside the current directory
-    const zipUrl = 'https://github.com/salmanytofficial/XLICON-V4-MD/archive/refs/heads/main.zip';
+    const zipUrl = 'https://github.com/salmanytofficial/EXPLORE-MINI/archive/refs/heads/main.zip';
     const tempZipPath = path.join(__dirname, '../temp.zip'); // Store in the parent directory
     const extractPath = path.join(__dirname, '../temp_extract'); // Store in the parent directory
 
@@ -11292,7 +11292,7 @@ case 'animedl': {
 
       // Prepare video details message
       const animeName = animeId.replace(/-/g, ' ');
-      const caption = `📹 *Anime Video Downloaded*\n\n🌐 *Anime Website:* _Gogoanime_\n📂 *Anime Name:* _${animeName}_\n📅 *Episode No:* _${episode.trim()}_\n🆔 *Episode Id:* _${formattedText}_\n🌐 *Resolution:* _Auto_\n📜 *Subtitles Language:* _English_\n💻 *Server:* _Kali Linux_\n📅 *Download Date:* _${new Date().toLocaleDateString()}_\n⏰ *Download Time:* _${new Date().toLocaleTimeString()}_\n📥 *Downloaded By:* _XLICON-V4_\n👤 *Feature By:* _Salman Ahmad_`;
+      const caption = `📹 *Anime Video Downloaded*\n\n🌐 *Anime Website:* _Gogoanime_\n📂 *Anime Name:* _${animeName}_\n📅 *Episode No:* _${episode.trim()}_\n🆔 *Episode Id:* _${formattedText}_\n🌐 *Resolution:* _Auto_\n📜 *Subtitles Language:* _English_\n💻 *Server:* _Kali Linux_\n📅 *Download Date:* _${new Date().toLocaleDateString()}_\n⏰ *Download Time:* _${new Date().toLocaleTimeString()}_\n📥 *Downloaded By:* _EXPLORE-MINI_\n👤 *Feature By:* _Salman Ahmad_`;
 
       // Send video and details
       await XliconBotInc.sendMessage(m.chat, {

@@ -1,6 +1,6 @@
-# Explore XMD Mini
+# EXPLORE-MINI
 
-Explore XMD Mini is a WhatsApp multi-device bot based on Baileys. The imported XLICON-V4 command set is included, with secrets removed and runtime identity, themes, sessions, and API keys moved to environment variables.
+EXPLORE-MINI is a WhatsApp multi-device bot based on Baileys. The imported EXPLORE-MINI command set is included, with secrets removed and runtime identity, themes, sessions, and API keys moved to environment variables.
 
 ## Pairing
 
@@ -31,7 +31,7 @@ The following commands need optional credentials or may depend on third-party en
 
 ## Branding
 
-Set `BOT_NAME`, `OWNER_NAME`, `OWNER_NUMBER`, `WATERMARK`, `AUTHOR_NAME`, `THEME_EMOJI`, and link variables in `.env`. The current safe defaults use **Explore XMD Mini** and **Sibongakonke Thalente**. No private phone number, session, or API key is stored in the repository.
+Set `BOT_NAME`, `OWNER_NAME`, `OWNER_NUMBER`, `WATERMARK`, `AUTHOR_NAME`, `THEME_EMOJI`, and link variables in `.env`. The current safe defaults use **EXPLORE-MINI** and **Sibongakonke Thalente**. No private phone number, session, or API key is stored in the repository.
 
 ## Security note
 
