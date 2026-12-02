@@ -34,6 +34,16 @@ The following commands need optional credentials or may depend on third-party en
 - `.nsfwcheck <text>` (aliases: `.moderate`, `.textcheck`) checks text with OmegaTech and returns a clean/profanity verdict.
 - `.megaupinfo <megaup.net URL>` (alias: `.megainfo`) returns MegaUp filename and size metadata only. It does not download files because the provider download URL currently returns a Cloudflare challenge.
 
+Examples:
+
+```text
+.nsfwcheck hello world
+.moderate text to check
+.textcheck another message
+.megaupinfo https://megaup.net/<file-id>/<filename>
+.megainfo https://megaup.net/<file-id>/<filename>
+```
+
 These commands use short request timeouts and graceful error messages. They are loaded without making network requests, so an API outage cannot prevent the bot from starting. See [API-REPORT.md](API-REPORT.md) for the test results.
 
 ## Branding

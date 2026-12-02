@@ -15121,6 +15121,11 @@ ${readmore}
 │ 🛍️ ${prefix}storemenu
 │ 🔍 ${prefix}stalkermenu
 │ ⚙️ ${prefix}othermenu
+│ 🛡️ ${prefix}nsfwcheck <text>
+│ 🛡️ ${prefix}moderate <text>
+│ 🛡️ ${prefix}textcheck <text>
+│ 📄 ${prefix}megaupinfo <megaup.net URL>
+│ 📄 ${prefix}megainfo <megaup.net URL>
 ╰───────────❍`
 if (typemenu === 'v1') {
   XliconBotInc.sendMessage(m.chat, {
@@ -15876,6 +15881,11 @@ let xmenu_oh = `
 │${setv} ${prefix}assalamualaikum 🅕
 ╰─┬────❍
 ╭─┴❍「 *⚙️ Other* 」❍
+│${setv} ${prefix}nsfwcheck <text> 🅕
+│${setv} ${prefix}moderate <text> 🅕
+│${setv} ${prefix}textcheck <text> 🅕
+│${setv} ${prefix}megaupinfo <megaup.net URL> 🅕
+│${setv} ${prefix}megainfo <megaup.net URL> 🅕
 │${setv} ${prefix}update 🅕
 │${setv} ${prefix}cricket 🅕
 │${setv} ${prefix}score 🅕
