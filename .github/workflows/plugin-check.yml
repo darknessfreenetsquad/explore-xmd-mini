@@ -19,6 +19,8 @@ jobs:
       - name: Check JavaScript syntax
         run: |
           node --check src/message.js
+          node --check XliconV4.js
+          node --check XliconV4.core.js
           find plugins -type f -name '*.js' -print0 | xargs -0 -n1 node --check
       - name: Load plugin registry
         run: node -e "global.xprefix='.'; global.botname='EXPLORE MD'; global.footer='© REDDRAGON-DFS'; require('./plugins')"

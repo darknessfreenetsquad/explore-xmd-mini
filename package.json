@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node start.js",
     "pair": "node Pair.js",
-    "check": "node --check index.js && node --check Pair.js && node --check XliconV4.js"
+    "check": "node --check index.js && node --check Pair.js && node --check XliconV4.js && node --check XliconV4.core.js && node --check src/message.js && find plugins -type f -name '*.js' -print0 | xargs -0 -n1 node --check"
   },
   "keywords": [
     "Whatsapp Bot By Salman Ahmad"

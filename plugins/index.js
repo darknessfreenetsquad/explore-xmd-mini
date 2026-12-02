@@ -21,7 +21,7 @@ const apiCommands = new Map();
 
 // Keep the original command engine intact as a compatibility plugin while
 // individual legacy command handlers are migrated into feature plugins.
-const legacyCore = require('../XliconV4.core');
+const legacyCore = (...args) => require('../XliconV4.core')(...args);
 
 for (const plugin of apiPlugins) {
   for (const command of plugin.commands || []) {
