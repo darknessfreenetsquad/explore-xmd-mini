@@ -35,7 +35,7 @@ let pairingInProgress = false;
 const attempts = new Map();
 
 function updateState(values) { Object.assign(state, values); }
-function cleanPhone(value) { return String(value || '').replace(/[\\s()+-]/g, ''); }
+function cleanPhone(value) { return String(value || '').replace(/[\s()+-]/g, ''); }
 
 function checkPairAuth(req, res, next) {
   if (PAIR_API_KEY && req.get('x-pair-key') !== PAIR_API_KEY) {
