@@ -73,3 +73,16 @@ The actual startup smoke test fails at initialization with `TypeError: makeInMem
 The production dependency is now pinned to `@whiskeysockets/baileys@6.7.22`, which declares Node.js >=20 and matches the existing Jimp 1.x peer line. Because the package no longer exports `makeInMemoryStore`, the repository now uses `lib/in-memory-store.js` as a local compatibility layer for the exact store surfaces used by this bot. Startup was rerun successfully through the clean-session pairing prompt with no Baileys store exception; a live WhatsApp login was not performed in this sandbox.
 
 The repository currently reports 20 production dependency advisories from `npm audit --omit=dev` (1 low, 6 moderate, 9 high, 4 critical). These were not auto-fixed because forced audit remediation could change unrelated working packages. This remains a pre-deployment review item.
+
+## TRASHCORE API V2.7.0 audit
+
+The live dashboard at [TRASHCORE API](https://api.drextrash.online) reported version 2.7.0, no API key requirement, and the following tested response groups:
+
+- Anime: `/anime/search`, `/anime/trending`, and `/anime/airing` returned HTTP 200 JSON with `status: true` and structured `result` data. `/anime/:id` is used by `.animedetails` and follows the documented AniList-ID format.
+- YouTube: `/search/youtubev2` returned HTTP 200 JSON with video IDs, URLs, titles, channels, thumbnails, durations, views, and descriptions. `/downloader/yta` returned HTTP 500 with upstream HTTP 403, and `/downloader/ytmp3v1` returned HTTP 500 with upstream HTTP 451, so existing YouTube download providers were not replaced.
+- Lyrics: `/lyrics`, `/lyrics/track`, and `/lyrics/search` returned HTTP 200 JSON. Responses included artist, title, lyrics text, line count, and search metadata.
+- Sports: `/sport/teamsearch`, `/sport/playersearch`, `/sport/venuesearch`, `/sport/gameevents`, and `/livescore` returned HTTP 200 JSON with structured team, player, venue, head-to-head, and live-score data.
+
+Connected commands are `.searchanime` with MAL fallback, `.animetrending`, `.animeairing`, `.animedetails`, `.epytsearch`/`.ytfind` with EliteProTech fallback, `.eplyrics`/`.lyricsapi` with EliteProTech fallback, `.livescore`, `.teamsearch`, `.playersearch`, `.venuesearch`, and `.h2h`. All TRASHCORE calls use a 12-second timeout and remain optional, so a provider outage does not prevent startup.
+
+[1]: https://api.drextrash.online "TRASHCORE API V2.7.0 dashboard"

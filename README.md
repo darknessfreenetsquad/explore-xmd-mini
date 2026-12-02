@@ -31,6 +31,10 @@ The following commands need optional credentials or may depend on third-party en
 
 To enable the tested KnightBot music path, set `KNIGHTBOT_API_KEY` in `.env` (the provider documents `knight` as its public key) and use `.play2 <song name or YouTube URL>` or `.song2 <song name or YouTube URL>`. Song names are resolved through the existing YouTube search helper before KnightBot receives the selected URL. If KnightBot is unavailable or times out, the command falls back to the existing BK9 provider. The provider's hosted audio URLs are temporary, so the bot sends the remote MP3 directly and does not retain local temporary files.
 
+TRASHCORE API V2.7.0 is also optional and requires no API key. Its tested base URL is `TRASHCORE_API_BASE=https://api.drextrash.online`. The existing `.searchanime` command uses TRASHCORE Anime search first and keeps its MAL fallback. New commands are `.animetrending`, `.animeairing`, `.animedetails <AniList ID>`, `.livescore`, `.teamsearch <name>`, `.playersearch <name>`, `.venuesearch <name>`, and `.h2h <team vs team>`. Existing `.epytsearch`/`.ytfind` and `.eplyrics`/`.lyricsapi` use the tested TRASHCORE search/lyrics routes first and retain their EliteProTech fallbacks.
+
+TRASHCORE Anime search, trending, airing, YouTube search, lyrics, team/player/venue search, head-to-head, and live-score endpoints returned successful JSON during the audit. Its tested YouTube audio/download routes returned provider errors (HTTP 500 with upstream HTTP 403/451), so existing YouTube download providers were not replaced.
+
 ## License
 
 This repository uses the **MIT License**. See [`LICENSE`](LICENSE). The license file also preserves the upstream attribution for imported portions of the command set. Third-party packages and external services remain subject to their own licenses and terms.

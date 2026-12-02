@@ -137,6 +137,7 @@ const { formatp, formatDate, getTime, isUrl, sleep, clockString, runtime, fetchJ
 const { detectText, megaupInfo } = require('./lib/omegatech');
 const { chat: eliteChat, youtubeSearch: eliteYoutubeSearch, currencyList: eliteCurrencyList, convertCurrency: eliteConvertCurrency, lyrics: eliteLyrics, githubUser: eliteGithubUser } = require('./lib/eliteprotech');
 const { requestAudio: requestKnightAudio } = require('./lib/knightbot');
+const trashcore = require('./lib/trashcore');
 //---------------------------------------------------------------------------------------------------------------------------//
 
 // Read Database
@@ -1605,6 +1606,16 @@ break;
 case 'epytsearch': case 'ytfind': {
   if (!text) return replygcxlicon(`Usage: ${prefix + command} <YouTube search>`);
   try {
+    try {
+      const result = await trashcore.youtubeSearch(text, 5);
+      const videos = result.results || [];
+      if (videos.length) {
+        const lines = videos.slice(0, 5).map((video, index) => `${index + 1}. ${video.title || 'Untitled'}\n${video.url || ''}\nChannel: ${video.channel || 'Unknown'}\nDuration: ${video.duration || 'Unknown'}`).join('\n\n');
+        return replygcxlicon(`YouTube results for: ${text}\n\n${lines}\n\nProvider: TRASHCORE API`);
+      }
+    } catch (trashError) {
+      console.error('[TRASHCORE YouTube] ', trashError.message);
+    }
     const result = await eliteYoutubeSearch(text);
     const videos = result.results?.videos || [];
     if (!videos.length) return replygcxlicon('No YouTube videos found for that search.');
@@ -1641,6 +1652,14 @@ break;
 case 'eplyrics': case 'lyricsapi': {
   if (!text) return replygcxlicon(`Usage: ${prefix + command} <song title or artist>`);
   try {
+    try {
+      const result = await trashcore.lyrics(text);
+      if (result?.lyrics) {
+        return replygcxlicon(`🎵 ${result.title || text}\nArtist: ${result.artist || 'Unknown'}\n\n${result.lyrics}\n\nProvider: TRASHCORE API`);
+      }
+    } catch (trashError) {
+      console.error('[TRASHCORE Lyrics] ', trashError.message);
+    }
     const result = await eliteLyrics(text);
     const song = result.result?.[0];
     if (!song) return replygcxlicon(`No lyrics result found for "${text}".`);
@@ -10894,6 +10913,28 @@ case 'searchanime': {
   await XliconStickWait();
 
   try {
+      try {
+        const result = await trashcore.searchAnime(text, 5, 1);
+        const anime = result.results?.[0];
+        if (anime) {
+          const animetxt = `
+🎀 *Title:* ${anime.title || 'Unknown'}
+💠 *Episodes:* ${anime.episodes ?? 'Unknown'}
+📈 *Status:* ${anime.status || 'Unknown'}
+💮 *Genres:* ${(anime.genres || []).join(', ') || 'Unknown'}
+🌟 *Score:* ${anime.score ?? 'Unknown'}
+🏢 *Studio:* ${anime.studio || 'Unknown'}
+🌐 *URL:* ${anime.url || 'Unavailable'}`;
+          if (anime.cover) {
+            await XliconBotInc.sendMessage(m.chat, { image: { url: anime.cover }, caption: `_*TRASHCORE Anime Search: ${text}*_\n\n${animetxt}` }, { quoted: m });
+          } else {
+            await replygcxlicon(`_*TRASHCORE Anime Search: ${text}*_\n\n${animetxt}`);
+          }
+          return;
+        }
+      } catch (trashError) {
+        console.error('[TRASHCORE Anime] ', trashError.message);
+      }
       // Fetch anime info
       const anime = await malScraper.getInfoFromName(text).catch(() => null);
       if (!anime) return replygcxlicon(`Could not find any anime with the name "${text}"`);
@@ -10921,6 +10962,91 @@ case 'searchanime': {
   } catch (e) {
       console.error(e);
       return replygcxlicon("❗ Error fetching the anime. Please try again.");
+  }
+}
+break;
+
+case 'animetrending': {
+  try {
+    const result = await trashcore.animeTrending(5);
+    const lines = (result.results || []).slice(0, 5).map((anime, index) => `${index + 1}. ${anime.title || 'Unknown'}\nEpisodes: ${anime.episodes ?? 'Unknown'} | Score: ${anime.score ?? 'Unknown'}\nStatus: ${anime.status || 'Unknown'}\n${anime.url || ''}`).join('\n\n');
+    return replygcxlicon(`🔥 Trending anime\n\n${lines || 'No anime returned.'}\n\nProvider: TRASHCORE API`);
+  } catch (error) {
+    console.error('[TRASHCORE Anime Trending] ', error.message);
+    return replygcxlicon('Trending anime is temporarily unavailable.');
+  }
+}
+break;
+
+case 'animeairing': {
+  try {
+    const result = await trashcore.animeAiring(text.trim() || undefined);
+    const lines = (result.schedule || []).slice(0, 10).map((item, index) => `${index + 1}. ${item.title || 'Unknown'}\nEpisode: ${item.episode ?? 'Unknown'} | Airs: ${item.airs_at || 'Unknown'}`).join('\n\n');
+    return replygcxlicon(`📅 Anime airing${text.trim() ? ` for ${text.trim()}` : ''}\n\n${lines || 'No airing schedule returned.'}\n\nProvider: TRASHCORE API`);
+  } catch (error) {
+    console.error('[TRASHCORE Anime Airing] ', error.message);
+    return replygcxlicon('Anime airing data is temporarily unavailable.');
+  }
+}
+break;
+
+case 'animedetails': {
+  const id = text.trim();
+  if (!/^\d+$/.test(id)) return replygcxlicon(`Usage: ${prefix + command} <AniList ID>\nExample: ${prefix + command} 20`);
+  try {
+    const anime = await trashcore.request(`/anime/${id}`);
+    const title = anime.title || anime.titles?.english || anime.titles?.romaji || 'Unknown';
+    return replygcxlicon(`🎌 ${title}\nEpisodes: ${anime.episodes ?? 'Unknown'}\nStatus: ${anime.status || 'Unknown'}\nScore: ${anime.score ?? 'Unknown'}\nGenres: ${(anime.genres || []).join(', ') || 'Unknown'}\nStudio: ${anime.studio || 'Unknown'}\n${anime.description || anime.synopsis || 'No description available.'}\n\nProvider: TRASHCORE API`);
+  } catch (error) {
+    console.error('[TRASHCORE Anime Details] ', error.message);
+    return replygcxlicon('Anime details are temporarily unavailable.');
+  }
+}
+break;
+
+case 'livescore': {
+  try {
+    const result = await trashcore.liveScore();
+    const live = (result.live || []).slice(0, 10).map((match) => `${match.home?.name || 'Home'} ${match.score?.home ?? 0} - ${match.score?.away ?? 0} ${match.away?.name || 'Away'} (${match.status || match.state || 'live'})`).join('\n');
+    return replygcxlicon(`⚽ Live scores for ${result.date || 'today'}\n\n${live || 'No live matches right now.'}\n\nLive: ${result.counts?.live ?? 0} | Total: ${result.counts?.total ?? 0}\nProvider: TRASHCORE API`);
+  } catch (error) {
+    console.error('[TRASHCORE LiveScore] ', error.message);
+    return replygcxlicon('Live scores are temporarily unavailable.');
+  }
+}
+break;
+
+case 'teamsearch': case 'playersearch': case 'venuesearch': {
+  if (!text.trim()) return replygcxlicon(`Usage: ${prefix + command} <name>`);
+  try {
+    const result = command === 'teamsearch'
+      ? await trashcore.teamSearch(text.trim(), 5)
+      : command === 'playersearch'
+        ? await trashcore.playerSearch(text.trim(), 5)
+        : await trashcore.venueSearch(text.trim(), 5);
+    const collection = command === 'teamsearch' ? result.teams : command === 'playersearch' ? result.players : result.venues;
+    const lines = (collection || []).slice(0, 5).map((item, index) => {
+      if (command === 'teamsearch') return `${index + 1}. ${item.name}\nLeague: ${item.league || 'Unknown'} | Country: ${item.country || 'Unknown'}\nStadium: ${item.stadium || 'Unknown'}`;
+      if (command === 'playersearch') return `${index + 1}. ${item.name}\nTeam: ${item.team || 'Unknown'} | Position: ${item.position || 'Unknown'}\nNationality: ${item.nationality || 'Unknown'}`;
+      return `${index + 1}. ${item.venue}\nCity: ${item.city || 'Unknown'} | Country: ${item.country || 'Unknown'}\nTeam: ${item.team || 'Unknown'}`;
+    }).join('\n\n');
+    return replygcxlicon(`🔎 ${command}\n\n${lines || 'No results returned.'}\n\nProvider: TRASHCORE API`);
+  } catch (error) {
+    console.error(`[TRASHCORE ${command}] `, error.message);
+    return replygcxlicon(`${command} is temporarily unavailable.`);
+  }
+}
+break;
+
+case 'h2h': {
+  if (!text.trim()) return replygcxlicon(`Usage: ${prefix + command} <team vs team>`);
+  try {
+    const result = await trashcore.gameEvents(text.trim());
+    const lines = (result.meetings || []).slice(0, 10).map((match) => `${match.date || 'Unknown date'}\n${match.score || 'No score'}\nVenue: ${match.venue || 'Unknown'}`).join('\n\n');
+    return replygcxlicon(`⚽ Head-to-head: ${text.trim()}\n\n${lines || 'No meetings returned.'}\n\nProvider: TRASHCORE API`);
+  } catch (error) {
+    console.error('[TRASHCORE H2H] ', error.message);
+    return replygcxlicon('Head-to-head data is temporarily unavailable.');
   }
 }
 break;
@@ -15338,6 +15464,8 @@ case 'allmenu': {
 ┃  🎧 𝙈𝙐𝙎𝙄𝘾 𝙐𝙉𝙄𝙑𝙀𝙍𝙎𝙀 : ${prefix}play · ${prefix}song · ${prefix}play2 · ${prefix}song2 · ${prefix}lyricsapi
 ┃  🤖 𝘼𝙄 𝙄𝙉𝙏𝙀𝙇𝙇𝙄𝙂𝙀𝙉𝘾𝙀 : ${prefix}epai · ${prefix}ai · ${prefix}gpt
 ┃  🔎 𝙎𝙀𝘼𝙍𝘾𝙃 𝙀𝙉𝙂𝙄𝙉𝙀 : ${prefix}epytsearch · ${prefix}githubinfo · ${prefix}define
+┃  🎌 𝘼𝙉𝙄𝙈𝙀 𝙕𝙊𝙉𝙀 : ${prefix}searchanime · ${prefix}animetrending · ${prefix}animeairing · ${prefix}animedetails
+┃  ⚽ 𝙎𝙋𝙊𝙍𝙏𝙎 𝙃𝙐𝘽 : ${prefix}livescore · ${prefix}teamsearch · ${prefix}playersearch · ${prefix}venuesearch · ${prefix}h2h
 ┃  🖼️ 𝙄𝙈𝘼𝙂𝙀 𝙇𝘼𝘽 : ${prefix}sticker · ${prefix}remini · ${prefix}lexica
 ┃  👥 𝙂𝙍𝙊𝙐𝙋 𝘾𝙊𝙉𝙏𝙍𝙊𝙇 : ${prefix}group · ${prefix}tagall · ${prefix}antilink
 ┃  🛠️ 𝙎𝙔𝙎𝙏𝙀𝙈 𝙏𝙊𝙊𝙇𝙎 : ${prefix}eliteapimenu · ${prefix}nsfwcheck · ${prefix}textcheck · ${prefix}readmore
