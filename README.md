@@ -55,6 +55,12 @@ Examples:
 
 These commands use short request timeouts and graceful error messages. They are loaded without making network requests, so an API outage cannot prevent the bot from starting. See [API-REPORT.md](API-REPORT.md) for the test results.
 
+## Button-driven plugin menu
+
+The bot now has a modular plugin catalog under `plugins/features/` and optional API handlers under `plugins/api/`. Send `.menu` to open the WhatsApp button/list menu, choose a category, then select a feature. The selected feature is dispatched to its existing command handler. The API plugins are loaded independently and handle their own provider errors.
+
+The first migration pass moves the menu catalog and the verified optional API commands into the plugin loader. The imported legacy command set remains in `XliconV4.js` during this compatibility phase; it has not yet been fully split into individual command plugins. This keeps existing commands intact while the migration continues.
+
 ## Branding
 
 Set `BOT_NAME`, `BOT_VERSION`, `DEVELOPER_NAME`, `BOT_FOOTER`, `OWNER_NAME`, `OWNER_NUMBER`, `WATERMARK`, `AUTHOR_NAME`, `THEME_EMOJI`, and link variables in `.env`. The safe defaults are **𝙀𝙓𝙋𝙇𝙊𝙍𝙀 𝙈𝘿 · 𝙑𝟭** with **© 𝙍𝙀𝘿𝘿𝙍𝘼𝙂𝙊𝙉-𝘿𝙁𝙎** as the footer/sticker credit. No private phone number, session, or API key is stored in the repository.
