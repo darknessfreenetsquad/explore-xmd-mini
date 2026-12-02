@@ -321,6 +321,7 @@ async function MessagesUpsert(XliconBotInc, message, store) {
 		if (msg.key.id.length === 28) return
 		if (!msg.message) return
 		const m = await Serialize(XliconBotInc, msg, store)
+		if (await require('../plugins').handle(XliconBotInc, m)) return;
 		require('../XliconV4')(XliconBotInc, m, message, store);
 		if (type === 'interactiveResponseMessage' && m.quoted && m.quoted.fromMe) {
 			let apb = await generateWAMessage(m.chat, { text: JSON.parse(m.msg.nativeFlowResponseMessage.paramsJson).id, mentions: m.mentionedJid }, {
