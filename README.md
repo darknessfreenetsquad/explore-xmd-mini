@@ -29,6 +29,13 @@ Baileys is already declared as `@whiskeysockets/baileys`; no separate WhatsApp A
 
 The following commands need optional credentials or may depend on third-party endpoints: weather needs `OPENWEATHER_API_KEY`, movie search needs `OMDB_API_KEY`, Tenor emoji features need `TENOR_API_KEY`, and the legacy downloader/AI commands use `XLICON_API_BASE` plus `XLICON_API_KEY`. These keys are intentionally blank by default. Some downloader and scraper features call public third-party sites and may stop working if those sites change; they are not guaranteed APIs.
 
+## Verified optional commands
+
+- `.nsfwcheck <text>` (aliases: `.moderate`, `.textcheck`) checks text with OmegaTech and returns a clean/profanity verdict.
+- `.megaupinfo <megaup.net URL>` (alias: `.megainfo`) returns MegaUp filename and size metadata only. It does not download files because the provider download URL currently returns a Cloudflare challenge.
+
+These commands use short request timeouts and graceful error messages. They are loaded without making network requests, so an API outage cannot prevent the bot from starting. See [API-REPORT.md](API-REPORT.md) for the test results.
+
 ## Branding
 
 Set `BOT_NAME`, `OWNER_NAME`, `OWNER_NUMBER`, `WATERMARK`, `AUTHOR_NAME`, `THEME_EMOJI`, and link variables in `.env`. The current safe defaults use **EXPLORE-MINI** and **Sibongakonke Thalente**. No private phone number, session, or API key is stored in the repository.

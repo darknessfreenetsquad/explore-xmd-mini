@@ -134,6 +134,7 @@ const { chatGpt, tiktokDl, ytMp4, ytMp3 } = require('./lib/screaper');
 const { gameSlot, gameCasinoSolo, gameMerampok, gameTangkapOr, daily, transferLimit, transferUang, buy, setLimit, setUang } = require('./lib/game');
 const { pinterest, wallpaper, wikimedia, quotesAnime, happymod, umma, ringtone, jadwalsholat, styletext } = require('./lib/scraper');
 const { formatp, formatDate, getTime, isUrl, sleep, clockString, runtime, fetchJson, getBuffer, jsonformat, format, webApi, parseMention, generateProfilePicture, getRandom, getGroupAdmins, readFileTxt, readFileJson, getHashedPassword, generateAuthToken, generateToken, batasiTeks, randomText, isEmoji, getAllHTML, fetchBuffer, GIFBufferToVideoBuffer } = require('./lib/function');
+const { detectText, megaupInfo } = require('./lib/omegatech');
 //---------------------------------------------------------------------------------------------------------------------------//
 
 // Read Database
@@ -1553,6 +1554,31 @@ XliconBotInc.ev.emit('messages.upsert', msg)
 
 
 switch(isCommand) {
+case 'nsfwcheck': case 'moderate': case 'textcheck': {
+  if (!text) return replygcxlicon(`Usage: ${prefix + command} <text>`);
+  try {
+    const result = await detectText(text);
+    const data = result.data || {};
+    const verdict = data.isClean ? 'CLEAN' : 'PROFANITY DETECTED';
+    return replygcxlicon(`EXPLORE-MINI text check\n\nVerdict: ${verdict}\nProvider: ${data.provider || 'OmegaTech'}\nMatches: ${(data.matches || []).join(', ') || 'none'}`);
+  } catch (error) {
+    console.error('[OmegaTech NSFW] ', error.message);
+    return replygcxlicon('Text moderation is temporarily unavailable.');
+  }
+}
+break;
+case 'megaupinfo': case 'megainfo': {
+  if (!text) return replygcxlicon(`Usage: ${prefix + command} <megaup.net URL>`);
+  try {
+    const result = await megaupInfo(text);
+    const data = result.data || {};
+    return replygcxlicon(`MegaUp metadata\n\nFile: ${data.filename || 'Unknown'}\nSize: ${data.size || 'Unknown'}\nPage: ${data.pageUrl || text}\n\nDownload handling is not enabled because the provider may require Cloudflare browser clearance.`);
+  } catch (error) {
+    console.error('[OmegaTech MegaUp] ', error.message);
+    return replygcxlicon('MegaUp metadata is temporarily unavailable or the URL is invalid.');
+  }
+}
+break;
 
 
 
