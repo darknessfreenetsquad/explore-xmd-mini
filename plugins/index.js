@@ -19,6 +19,10 @@ const apiPlugins = loadModules(apiDir);
 const featureMap = new Map(features.map(feature => [feature.id, feature]));
 const apiCommands = new Map();
 
+// Keep the original command engine intact as a compatibility plugin while
+// individual legacy command handlers are migrated into feature plugins.
+const legacyCore = require('../XliconV4.core');
+
 for (const plugin of apiPlugins) {
   for (const command of plugin.commands || []) {
     const key = String(command).toLowerCase();
@@ -28,20 +32,29 @@ for (const plugin of apiPlugins) {
 }
 
 function getText(message) {
-  if (typeof message.text === 'string') return message.text.trim();
-  if (typeof message.body === 'string') return message.body.trim();
+  const directText = typeof message.text === 'string' ? message.text.trim() : '';
+  if (directText) return directText;
+  const bodyText = typeof message.body === 'string' ? message.body.trim() : '';
+  if (bodyText) return bodyText;
   const content = message.message || {};
   return String(content.conversation || content.extendedTextMessage?.text ||
     content.imageMessage?.caption || content.videoMessage?.caption || '').trim();
 }
 
 function getButtonId(message) {
+  // WhatsApp list selections use singleSelectReply; native buttons use paramsJson.
+  const rowId = message.msg?.singleSelectReply?.selectedRowId ||
+    message.msg?.listResponseMessage?.singleSelectReply?.selectedRowId ||
+    message.message?.listResponseMessage?.singleSelectReply?.selectedRowId;
+  if (typeof rowId === 'string' && rowId) return rowId;
+
   const params = message.msg?.nativeFlowResponseMessage?.paramsJson ||
     message.message?.interactiveResponseMessage?.nativeFlowResponseMessage?.paramsJson;
   if (typeof params === 'string') {
     try {
       const parsed = JSON.parse(params);
       if (typeof parsed.id === 'string') return parsed.id;
+      if (typeof parsed.selectedRowId === 'string') return parsed.selectedRowId;
     } catch (_) {}
   }
   return '';
@@ -73,7 +86,7 @@ async function showHome(bot, message) {
   });
 }
 
-async function handle(bot, message) {
+async function handle(bot, message, chatUpdate, store) {
   try {
     if (!message || !message.chat) return false;
     const prefix = String(global.xprefix || '.');
@@ -120,7 +133,11 @@ async function handle(bot, message) {
       });
       return true;
     }
-    return false;
+
+    // Every non-plugin command continues through the original command engine.
+    // This prevents existing commands from disappearing during migration.
+    await legacyCore(bot, message, chatUpdate, store);
+    return true;
   } catch (error) {
     console.error('[EXPLORE MD plugins] Dispatch error:', error);
     try {
