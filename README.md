@@ -76,3 +76,7 @@ The original archive contained embedded credentials and an updater that could wr
 ## License and credits
 
 The imported command set retains its upstream `LICENSE` and in-file attribution. Review the upstream license and third-party service terms before deployment.
+
+## Command handler plugin
+
+The complete EXPLORE-MD command handler now lives in `plugins/explore-command-handler.js`. The root `XliconV4.js` file remains as a compatibility entry point for the existing message pipeline and simply exports the plugin handler. This keeps the current Baileys dispatch contract unchanged while allowing future command groups to be split into smaller plugins.

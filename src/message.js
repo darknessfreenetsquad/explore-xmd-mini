@@ -193,7 +193,7 @@ let msgs = generateWAMessageFromContent(id, {
           nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.create({
             buttons: [{
             "name": "quick_reply",
-              "buttonParamsJson": `{\"display_text\":\"Welcome 💐\",\"id\":\"\"}`
+              "buttonParamsJson": JSON.stringify({ display_text: 'Welcome 💐', id: `${global.xprefix || '.'}menu` })
             }],
           }),
           contextInfo: {
@@ -252,7 +252,7 @@ let msgs = generateWAMessageFromContent(id, {
           nativeFlowMessage: proto.Message.InteractiveMessage.NativeFlowMessage.create({
             buttons: [{
             "name": "quick_reply",
-              "buttonParamsJson": `{\"display_text\":\"Goodbye 👋\",\"id\":\"\"}`
+              "buttonParamsJson": JSON.stringify({ display_text: 'Goodbye 👋', id: `${global.xprefix || '.'}menu` })
             }],
           }),
           contextInfo: {

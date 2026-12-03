@@ -4,10 +4,11 @@ const { execFileSync } = require('child_process');
 const fs = require('fs');
 const { resolve } = require('path');
 
-const files = execFileSync('git', ['ls-files', '*.js'], { encoding: 'utf8' })
+const files = execFileSync('find', ['.', '-path', './node_modules', '-prune', '-o', '-name', '*.js', '-print'], { encoding: 'utf8' })
   .split(/\r?\n/)
   .filter(Boolean)
-  .filter(file => !file.startsWith('node_modules/'));
+  .map(file => file.replace(/^\.\//, ''))
+  .sort();
 
 let failed = false;
 for (const file of files) {
