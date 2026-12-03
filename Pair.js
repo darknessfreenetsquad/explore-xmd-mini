@@ -178,7 +178,7 @@ const dashboard = `<!DOCTYPE html>
 *{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0%,#10303b 0%,#07131d 45%,#03070d 100%);color:var(--white);font-family:Inter,system-ui,Arial,sans-serif;overflow-x:hidden}
 #matrix{position:fixed;inset:0;width:100%;height:100%;opacity:.17;pointer-events:none}.scan{position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(0,255,200,.025) 4px)}
 .wrap{position:relative;width:min(960px,92%);margin:auto;padding:28px 0 40px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:42px;gap:12px}
-.brand{font-size:13px;letter-spacing:3px;color:var(--cyan);font-weight:900}.live{font-size:10px;letter-spacing:1px;color:#9db8c2;border:1px solid var(--line);border-radius:30px;padding:9px 12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);margin-right:7px;animation:pulse 1.8s infinite}
+.brand{font-size:13px;letter-spacing:3px;color:var(--cyan);font-weight:900}.nav-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:flex-end}.home-btn{display:inline-flex;align-items:center;justify-content:center;padding:9px 13px;border:1px solid rgba(0,245,195,.42);border-radius:30px;color:var(--cyan);text-decoration:none;font-size:10px;font-weight:900;letter-spacing:1px;background:rgba(0,245,195,.07);transition:.2s}.home-btn:hover{background:rgba(0,245,195,.16);box-shadow:0 0 18px rgba(0,245,195,.18);transform:translateY(-1px)}.live{font-size:10px;letter-spacing:1px;color:#9db8c2;border:1px solid var(--line);border-radius:30px;padding:9px 12px}.dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 12px var(--cyan);margin-right:7px;animation:pulse 1.8s infinite}
 .hero{text-align:center;margin-bottom:28px}.orb{width:78px;height:78px;margin:0 auto 20px;border:1px solid rgba(0,245,195,.5);border-radius:24px;display:grid;place-items:center;transform:rotate(45deg);box-shadow:0 0 35px rgba(0,245,195,.14),inset 0 0 25px rgba(0,245,195,.08);animation:float 6s ease-in-out infinite}.orb span{transform:rotate(-45deg);font-size:30px;color:var(--cyan);text-shadow:0 0 18px var(--cyan)}
 h1{font-size:clamp(28px,6vw,54px);letter-spacing:clamp(2px,1vw,8px);margin:0;font-weight:900}h1 b{color:var(--cyan);text-shadow:0 0 25px rgba(0,245,195,.42)}.sub{color:var(--muted);font-size:12px;letter-spacing:2px;margin-top:12px}
 .grid{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;margin-top:30px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:24px;backdrop-filter:blur(12px);box-shadow:0 15px 55px #0005;position:relative;overflow:hidden}.panel:before{content:"";position:absolute;top:0;left:-70%;width:55%;height:1px;background:linear-gradient(90deg,transparent,var(--cyan),transparent);animation:beam 7s linear infinite}
@@ -191,7 +191,7 @@ button{width:100%;border:0;border-radius:10px;padding:15px;margin-top:13px;backg
 @keyframes pulse{50%{opacity:.35;box-shadow:0 0 2px var(--cyan)}}@keyframes float{50%{transform:translateY(-8px) rotate(55deg)}}@keyframes beam{to{left:130%}}
 @media(max-width:700px){.grid{grid-template-columns:1fr}.wrap{padding-top:20px}.top{margin-bottom:34px}.panel{padding:20px}}
 </style></head><body><canvas id="matrix"></canvas><div class="scan"></div>
-<main class="wrap"><header class="top"><div class="brand">𝙀𝙓𝙋𝙇𝙊𝙍𝙀 // 𝙈𝘿 · 𝙑𝟭</div><div class="live"><i class="dot"></i>SYSTEM ONLINE</div></header>
+<main class="wrap"><header class="top"><div class="brand">𝙀𝙓𝙋𝙇𝙊𝙍𝙀 // 𝙈𝘿 · 𝙑𝟭</div><nav class="nav-actions"><a class="home-btn" href="https://reddragonrsa.com" aria-label="Return to the RedDragon home dashboard">⌂ HOME · OTHER BOT</a><div class="live"><i class="dot"></i>SYSTEM ONLINE</div></nav></header>
 <section class="hero"><div class="orb"><span>⌘</span></div><h1>𝙀𝙓𝙋𝙇𝙊𝙍𝙀 <b>𝙈𝘿</b></h1><p class="sub">WHATSAPP PAIRING TERMINAL</p></section>
 <section class="grid"><div class="panel"><h2>// INITIALIZE CONNECTION</h2>
 <p class="hint">Enter your WhatsApp number with country code. Digits only, for example 27821234567.</p>
@@ -313,7 +313,7 @@ function draw() {
 setInterval(draw, 75);
 </script></body></html>`;
 
-app.get('/', (req, res) => res.type('html').send(dashboard));
+app.get(['/', '/pair'], (req, res) => res.type('html').send(dashboard));
 app.use((req, res) => res.status(404).json({ success: false, message: 'Route not found.' }));
 
 app.listen(PORT, '0.0.0.0', () => {
