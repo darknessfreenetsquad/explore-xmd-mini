@@ -77,6 +77,8 @@ The original archive contained embedded credentials and an updater that could wr
 
 The imported command set retains its upstream `LICENSE` and in-file attribution. Review the upstream license and third-party service terms before deployment.
 
-## Command handler plugin
+## Command plugins
 
-The complete EXPLORE-MD command handler now lives in `plugins/explore-command-handler.js`. The root `XliconV4.js` file remains as a compatibility entry point for the existing message pipeline and simply exports the plugin handler. This keeps the current Baileys dispatch contract unchanged while allowing future command groups to be split into smaller plugins.
+EXPLORE-MD uses a generated plugin registry instead of a monolithic command switch. The compatibility entry point is `XliconV4.js`, while `plugins/explore-command-handler.js` performs message normalization and dispatches commands through `plugins/command-registry.js`.
+
+Command implementations are organized under `plugins/commands/`: related aliases share one plugin file, games are under `plugins/commands/games/`, downloaders and media commands are under `plugins/commands/downloader/`, and other commands are grouped into `anime`, `group`, `owner`, `menus`, `tools`, and `general`. The source-preserving migration utility is `scripts/migrate-command-plugins.js`.
