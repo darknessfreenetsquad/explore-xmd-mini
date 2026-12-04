@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node start.js",
     "pair": "node Pair.js",
-    "check": "node scripts/check-js.js"
+    "check": "node scripts/check-js.js",
+    "test:buttons": "node scripts/button-menu-test.js"
   },
   "keywords": [
     "Whatsapp Bot By Salman Ahmad"

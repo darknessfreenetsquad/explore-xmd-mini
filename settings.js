@@ -15,6 +15,7 @@ global.ownername = process.env.OWNER_NAME || 'Bot Owner';
 global.owner = ownerNumber ? [`${ownerNumber}@s.whatsapp.net`] : [];
 global.websitex = process.env.WEBSITE_URL || 'https://github.com/darknessfreenetsquad/explore-xmd-mini';
 global.wagc = process.env.WHATSAPP_CHANNEL || '';
+global.newsletterJid = process.env.NEWSLETTER_JID || '120363388565127379@newsletter';
 global.themeemoji = process.env.THEME_EMOJI || '⛩';
 global.wm = process.env.WATERMARK || global.botname;
 global.botscript = process.env.SCRIPT_LINK || 'https://github.com/darknessfreenetsquad/explore-xmd-mini';

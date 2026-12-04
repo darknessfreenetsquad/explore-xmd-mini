@@ -1,5 +1,8 @@
 // Generated from plugins/explore-command-handler.js; keep command logic here.
 
+const commandRegistry = require('../../command-registry');
+const { buildInteractiveButtons, buildInteractiveMenuText } = require('../../menus/interactive-menu');
+
 const commands = ["menu","help","alive"];
 
 async function handler(context) {
@@ -76,23 +79,17 @@ async function handler(context) {
       }, {
           quoted: m
       })
-    } else if (typemenu === 'v2') {
-      XliconBotInc.sendMessage(m.chat, {
-          text: xmenu_oh,
-          contextInfo: {
-              externalAdReply: {
-                  showAdAttribution: true,
-                  title: botname,
-                  body: global.footer,
-                  thumbnail: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg'),
-                  sourceUrl: wagc,
-                  mediaType: 1,
-                  renderLargerThumbnail: true
-              }
-          }
-      }, {
-          quoted: m
-      })
+    } else if (typemenu === 'v2' || typemenu === 'buttons') {
+      await XliconBotInc.sendButtonMsg(
+        m.chat,
+        buildInteractiveMenuText(global.botname, global.botversion, m.pushName || 'Guest', latensie.toFixed(4), runtime(process.uptime()), global.footer),
+        global.footer,
+        global.botname,
+        { type: 'image', data: fs.readFileSync('./XliconMedia/theme/XliconPic.jpg') },
+        buildInteractiveButtons(prefix, commandRegistry),
+        m,
+        { contextInfo: { forwardedNewsletterMessageInfo: { newsletterJid: global.newsletterJid, serverMessageId: null, newsletterName: ownername } } }
+      );
     } else if (typemenu === 'v3') {
       XliconBotInc.sendMessage(m.chat, {
           video: fs.readFileSync('./XliconMedia/theme/Xlicon-Video.mp4'),
@@ -155,7 +152,7 @@ async function handler(context) {
               mentionedJid: [sender],
               forwardedNewsletterMessageInfo: {
                   newsletterName: ownername,
-                  newsletterJid: "120363232303807350@newsletter",
+	                  newsletterJid: global.newsletterJid,
               },
               externalAdReply: {
                   showAdAttribution: true,

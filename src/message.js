@@ -855,7 +855,7 @@ return [...text.matchAll(/@([0-9]{5,16}|0)/g)].map(v => v[1] + '@s.whatsapp.net'
 							forwardingScore: 10,
 							isForwarded: true,
 							forwardedNewsletterMessageInfo: {
-								newsletterJid: '120363232303807350@newsletter', // Ensure global.my and global.my.ch are defined
+					newsletterJid: global.newsletterJid, // Metadata only; no newsletter message is sent here.
 								serverMessageId: null,
 								newsletterName: ownername
 							},

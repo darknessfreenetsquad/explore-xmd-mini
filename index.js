@@ -12,7 +12,7 @@ const { exec } = require('child_process');
 const { Boom } = require('@hapi/boom');
 const NodeCache = require('node-cache');
 const PhoneNumber = require('awesome-phonenumber');
-const { default: makeWASocket, useMultiFileAuthState, Browsers, DisconnectReason, makeCacheableSignalKeyStore, proto, getAggregateVotesInPollMessage, jidNormalizedUser } = require('@whiskeysockets/baileys');
+const { default: makeWASocket, useMultiFileAuthState, Browsers, DisconnectReason, fetchLatestBaileysVersion, makeCacheableSignalKeyStore, proto, getAggregateVotesInPollMessage, jidNormalizedUser } = require('@whiskeysockets/baileys');
 const { makeInMemoryStore } = require('./lib/in-memory-store');
 
 const pairingCode = process.argv.includes('--pairing-code') || !global.SESSION_ID;
@@ -110,7 +110,15 @@ ${chalk.green.bold(`${global.botname} · ${global.botversion}`)}\n${global.foote
 async function startXliconBot() {
     //------------------------------------------------------
     let version = [2, 3000, 1015901307];
-    let isLatest = false;
+    try {
+        const latest = await Promise.race([
+            fetchLatestBaileysVersion(),
+            new Promise((_, reject) => setTimeout(() => reject(new Error('Baileys version lookup timed out.')), 10000))
+        ]);
+        if (Array.isArray(latest?.version)) version = latest.version;
+    } catch (error) {
+        console.warn('[EXPLORE MD] Using fallback WhatsApp version:', error.message);
+    }
     
     const { state, saveCreds } = await useMultiFileAuthState(sessionDir);
     const msgRetryCounterCache = new NodeCache();

@@ -7,5 +7,6 @@ session/*
 *.log
 current_commit.txt
 database/*.local.json
+database/database/
 npm-debug.log*
 .DS_Store
