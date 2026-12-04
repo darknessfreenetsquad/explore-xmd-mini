@@ -1,6 +1,5 @@
 // Generated from plugins/explore-command-handler.js; keep command logic here.
 
-const commandRegistry = require('../../command-registry');
 const { buildInteractiveButtons, buildInteractiveMenuText } = require('../../menus/interactive-menu');
 
 const commands = ["menu","help","alive"];
